@@ -1,0 +1,67 @@
+.hero { grid-template-columns: 56% 44%; border: none; padding-block: clamp(42px, 5vw, 80px); }
+.art { width: 83%; margin-right: 4%; }
+.art::before { height: 7%; bottom: 0; }
+.lead { max-width: 490px; margin: 22px 0 26px; }
+.search-box {
+  display: flex;
+  align-items: center;
+  padding: 8px;
+  border-radius: 44px;
+  background: white;
+  border: 1px solid #b1b5bf;
+  box-shadow: 0 8px 28px #1725530c;
+}
+.search-box:focus-within { border-color: var(--blue); box-shadow: 0 0 0 3px #184afa26; }
+.search-box input { min-width: 0; padding: 10px 16px; margin: 0; border: 0; outline: 0; font-size: 19px; }
+.search-box button { flex: none; gap: 10px; }
+.rates { margin-top: 18px; display: flex; gap: 24px; color: var(--body); flex-wrap: wrap; }
+.rates b { color: var(--blue); margin-right: 4px; }
+#feedback:not(:empty) { margin: 14px 10px 0; }
+#feedback.error { color: #ab341a; }
+#results, #faqs, footer { border-top: 1px solid var(--line); }
+#results-title:focus { outline: none; }
+#explanation { margin: 15px 0 22px; max-width: 750px; }
+.result {
+  display: flex;
+  align-items: center;
+  gap: 24px;
+  background: #e4edff;
+  border-radius: 22px;
+  padding: 24px 28px;
+  margin-bottom: 14px;
+}
+.result div { margin-right: auto; min-width: 0; }
+.result h3, #choice { overflow-wrap: anywhere; }
+.result h3 { margin-bottom: 5px; }
+.result strong, .result button { flex: none; }
+.result[data-state="taken"] { background: #eeeff3; }
+.result[data-state="available"] { background: #dcf4e9; }
+.result[data-state="unknown"] { background: #ffebdc; }
+#results .text-link { margin-top: 24px; }
+dialog { width: min(94%, 560px); }
+dialog .location { color: var(--blue); margin-bottom: 10px; }
+#estimate { margin-block: 12px 24px; }
+#email { color: var(--blue); text-decoration: underline; }
+dialog .actions, #plan { margin-top: 20px; }
+#registration .actions { justify-content: center; }
+#registration .btn { flex: 1 0 auto; }
+@media (max-width: 420px) {
+  #registration .btn { flex-basis: 100%; }
+  #registration .copy { margin-top: 8px; }
+}
+@media (max-width: 920px) {
+  .result { gap: 14px; padding: 20px; }
+  .rates { font-size: 14px; gap: 14px; }
+}
+@media (max-width: 740px) {
+  .hero { grid-template-columns: 1fr; position: relative; }
+  .hero h1 { font-size: min(9.5vw, 56px); }
+  .art { position: absolute; width: 28%; top: 32px; right: 0; margin: 0; }
+  .lead { margin-block: 27px 20px; }
+  .result { align-items: flex-start; flex-direction: column; gap: 10px; }
+  .result .btn { margin-top: 4px; }
+  .search-box { padding: 5px; }
+  .search-box input { font-size: 16px; padding-inline: 10px; }
+  .rates { font-size: 13px; gap: 10px; justify-content: space-around; }
+  .rates b { margin-right: 1px; }
+}

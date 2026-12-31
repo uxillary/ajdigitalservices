@@ -1,0 +1,399 @@
+<!doctype html>
+<html lang="en-GB">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Spyder Web | Design your website with AJ Digital Services</title>
+  <meta name="description" content="Explore website styles, colours and layouts with a live preview. Build a website brief and request a free quote from Adam at AJ Digital Services in Fife.">
+  <link rel="icon" href="assets/spyder.svg">
+  <link rel="preload" href="assets/dm-sans.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="stylesheet" href="styles.css">
+  <link rel="stylesheet" href="spyder-web.css">
+  <script src="site.js" defer></script>
+  <script src="spyder-web.js?v=share-images-1" defer></script>
+</head>
+<body>
+  <svg class="symbols" aria-hidden="true">
+    <symbol id="arrow" viewBox="0 0 24 24"><path d="M3 12h18m-7-7 7 7-7 7"/></symbol>
+    <symbol id="tick" viewBox="0 0 24 24"><path d="m4 12 5 5L20 6"/></symbol>
+    <symbol id="plus" viewBox="0 0 24 24"><path d="M4 12h16M12 4v16"/></symbol>
+    <symbol id="screen" viewBox="0 0 24 24"><rect x="2" y="3" width="20" height="14" rx="2"/><path d="M12 17v4m-5 0h10"/></symbol>
+    <symbol id="phone" viewBox="0 0 24 24"><rect x="6" y="2" width="12" height="20" rx="2"/><path d="M11 18h2"/></symbol>
+    <symbol id="expand" viewBox="0 0 24 24"><path d="M9 4H4v5m11-5h5v5M4 15v5h5m6 0h5v-5"/></symbol>
+    <symbol id="peaks" viewBox="0 0 36 24"><path d="M2 21 14 3l12 18H2ZM19 11l5-7 11 17h-4M10 21l7-10"/></symbol>
+    <symbol id="building" viewBox="0 0 28 24"><path d="M2 22V8L17 2v20H2Zm15-16 9 4v12h-9M7 22V11l5-2v13"/></symbol>
+    <symbol id="speed" viewBox="0 0 32 24"><path d="m2 20 9-16m0 16 9-16m0 16 9-16" stroke-width="5"/></symbol>
+    <symbol id="leaf" viewBox="0 0 24 24"><path d="M3 21 16 8M6 18Q0 4 21 3q0 20-15 15Z"/></symbol>
+    <symbol id="trade" viewBox="0 0 24 24"><path d="m2 12 10-9 10 9M5 10v11h14V10M9 21v-8h6v8"/></symbol>
+    <symbol id="cafe" viewBox="0 0 24 24"><path d="M3 9h14v6a6 6 0 0 1-6 6H9a6 6 0 0 1-6-6ZM17 10h2a3 3 0 0 1 0 6h-2M6 3v2m4-2v2m4-2v2"/></symbol>
+    <symbol id="beauty" viewBox="0 0 24 24"><path d="M12 1Q12 12 1 12q11 0 11 11 0-11 11-11Q12 12 12 1ZM4 2v4M2 4h4m13 14v4m-2-2h4"/></symbol>
+    <symbol id="fitness" viewBox="0 0 24 24"><path d="M2 12h5l3-9 4 18 3-9h5"/></symbol>
+    <symbol id="office" viewBox="0 0 24 24"><path d="M2 21V10h5v11ZM10 21V6h5v15ZM18 21V2h4v19Z"/></symbol>
+    <symbol id="pin" viewBox="0 0 24 24"><rect x="5" y="10" width="14" height="11" rx="2"/><path d="M8 10V7a4 4 0 0 1 8 0v3"/></symbol>
+    <symbol id="unpin" viewBox="0 0 24 24"><rect x="5" y="10" width="14" height="11" rx="2"/><path d="M8 10V7a4 4 0 0 1 8 0"/></symbol>
+    <symbol id="undo" viewBox="0 0 24 24"><path d="M9 4 3 10l6 6M3 10h11a7 7 0 0 1 7 7v2"/></symbol>
+    <symbol id="compass" viewBox="0 0 24 24"><circle cx="12" cy="12" r="10"/><path d="m16 8-2.5 5.5L8 16l2.5-5.5Z"/></symbol>
+    <symbol id="mountain" viewBox="0 0 24 24"><path d="m2 20 9-16 5 9 2-4 5 11H2ZM8 10l3 2 3-2"/></symbol>
+    <symbol id="fold" viewBox="0 0 24 24"><path d="M2 5l7-2 6 2 7-2v16l-7 2-6-2-7 2ZM9 3v16m6-14v16"/></symbol>
+  </svg>
+  <a class="skip" href="#options">Skip to design choices</a>
+  <header>
+    <div class="bar">
+      <h1><img src="assets/spyder.svg" width="40" height="40" alt="">Spyder Web</h1>
+      <a class="parent" href="index.html">by <b>AJ Digital Services</b></a>
+      <nav id="navigation" aria-label="Main">
+        <a href="index.html">AJ Digital Services</a>
+        <a href="domains.html">Domains</a>
+        <button id="services" aria-haspopup="dialog" aria-controls="catalogue">Services</button>
+        <button id="help"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="10"/><path d="M9 9a3 3 0 1 1 5 2.2q-2 1-2 2.8m0 3v.1"/></svg>How it works</button>
+      </nav>
+      <button id="brief"><svg viewBox="0 0 24 24"><path d="M5 3h10l5 5v13H5ZM14 3v6h6M9 13h7m-7 4h5"/></svg>Your brief</button>
+      <button class="menu" aria-controls="navigation" aria-expanded="false" aria-label="Toggle navigation"><svg viewBox="0 0 24 24"><path d="M2 7h20M2 17h20"/></svg></button>
+    </div>
+  </header>
+  <main>
+    <div id="steps" role="group" aria-label="Website design steps"></div>
+    <div class="workspace">
+      <section id="stage" aria-label="Live website preview">
+        <div class="toolbar">
+          <span class="live">Live preview</span>
+          <div class="devices">
+            <button aria-pressed="true" aria-label="Desktop preview"><svg><use href="#screen"/></svg><span>Desktop</span></button>
+            <button aria-pressed="false" aria-label="Mobile preview"><svg><use href="#phone"/></svg><span>Mobile</span></button>
+          </div>
+          <div class="tools">
+            <button id="undo-style" aria-label="Undo design change" title="Undo design change" disabled><svg><use href="#undo"/></svg></button>
+            <button id="zoom" aria-label="Expand preview" title="Expand preview"><svg><use href="#expand"/></svg></button>
+          </div>
+        </div>
+        <div class="display">
+          <div id="browser">
+            <div class="chrome" aria-hidden="true"><i></i><span><svg viewBox="0 0 24 24"><rect x="5" y="10" width="14" height="11" rx="2"/><path d="M8 10V7a4 4 0 0 1 8 0v3"/></svg>yourwebsite.co.uk</span></div>
+            <div id="sample" aria-hidden="true">
+              <div class="cover">
+                <div class="mock-nav">
+                  <strong><svg><use id="logomark" href="#peaks"/></svg><img id="uploaded-logo" alt="" hidden><span id="logo"></span></strong>
+                  <span id="links"></span><span class="contact">Get in touch ↗</span><span class="burger">☰</span>
+                </div>
+                <div class="copyblock">
+                  <div id="headline"></div>
+                  <div id="subtitle"></div>
+                  <div id="action"></div>
+                </div>
+                <div class="slide"><b>01</b><i></i>03</div>
+              </div>
+              <div id="highlights"></div>
+            </div>
+          </div>
+        </div>
+        <div class="sample-controls">
+          <div class="examples">
+            <button aria-label="Previous example"><svg class="reverse"><use href="#arrow"/></svg></button>
+            <div><span>Example site</span><strong id="example" aria-live="polite"></strong></div>
+            <button aria-label="Next example"><svg><use href="#arrow"/></svg></button>
+          </div>
+          <button id="lock-example" aria-pressed="false"><svg><use href="#unpin"/></svg><span>Lock example</span></button>
+        </div>
+      </section>
+      <form id="options">
+        <div class="choices">
+          <div class="step-heading">
+            <p id="step-count"></p>
+            <button type="button" id="plan-budget" aria-haspopup="dialog" aria-controls="planner">
+              <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 8V6a2 2 0 0 1 2-2h13v4M3 7a2 2 0 0 0 2 1h16v12H5a2 2 0 0 1-2-2ZM21 12h-5a2 2 0 0 0 0 4h5"/></svg>
+              <span>Start with a budget</span>
+            </button>
+          </div>
+          <h2 tabindex="-1" id="question"></h2>
+          <p id="hint"></p>
+          <p id="pending-domain" hidden></p>
+          <section id="industry" hidden>
+            <div id="business-tools" class="switcher" role="group" aria-label="Business preferences">
+              <button type="button" aria-controls="sectors" aria-pressed="true">Business type</button>
+              <button type="button" aria-controls="branding" aria-pressed="false">Branding</button>
+              <button type="button" aria-controls="media" aria-pressed="false">Logo &amp; photos</button>
+            </div>
+            <div id="sectors">
+              <div id="industries" class="tiles"></div>
+              <button type="button" id="other" aria-pressed="false">Something else</button>
+              <input id="custom-type" aria-label="Your type of business" maxlength="60" placeholder="e.g. Dog groomer or photographer" hidden>
+            </div>
+            <div id="branding" hidden>
+              <label for="brand-name">Business name</label>
+              <input id="brand-name" autocomplete="organization" maxlength="60">
+              <h3>Logo lettering</h3>
+              <div id="wordmarks" class="tiles"></div>
+              <label for="tagline">Homepage headline</label>
+              <input id="tagline" maxlength="48">
+              <label for="cta-text">Main button</label>
+              <input id="cta-text" maxlength="24">
+              <button type="button" id="toggle-mark" aria-pressed="true">Show symbol next to my name</button>
+            </div>
+            <div id="media" hidden>
+              <div class="asset-heading">
+                <h3>Your logo</h3>
+                <button type="button" id="remove-logo" hidden>Remove logo</button>
+              </div>
+              <input id="logo-file" type="file" accept="image/png,image/jpeg,image/webp,image/svg+xml" hidden>
+              <button type="button" class="upload" id="pick-logo">
+                <img id="logo-thumb" alt="" hidden>
+                <svg><use href="#plus"/></svg>
+                <span><b>Add your logo</b><small>PNG, JPG, WebP or SVG</small></span>
+              </button>
+              <label id="name-option" hidden><input type="checkbox" id="show-name"> Show my business name beside the logo</label>
+              <div class="logo-colours" hidden>
+                <h3>Try a palette from your logo</h3>
+                <div class="schemes"></div>
+              </div>
+              <div class="asset-heading">
+                <h3>Homepage photos <span id="photo-count"></span></h3>
+                <button type="button" id="remove-photo" hidden>Remove selected</button>
+              </div>
+              <div id="gallery" role="group" aria-label="Choose your homepage photo" hidden></div>
+              <input id="photo-files" type="file" accept="image/png,image/jpeg,image/webp" multiple hidden>
+              <button type="button" class="upload" id="pick-photos">
+                <svg><use href="#plus"/></svg>
+                <span><b>Add photos</b><small>Up to 6 JPG, PNG or WebP files</small></span>
+              </button>
+              <p id="media-status" aria-live="polite"></p>
+              <p id="storage-note" hidden>These previews will be lost when you leave this page.</p>
+              <p>Up to 20 MB per file. Your images stay in this tab until you share, download or send your brief. Review the attachments before sending.</p>
+            </div>
+          </section>
+          <section id="style">
+            <div class="look-switch">
+              <span id="look-count" aria-live="polite"></span>
+              <button type="button" id="more-looks" aria-controls="themes"><span>More styles</span><svg><use href="#arrow"/></svg></button>
+            </div>
+            <div id="themes" class="tiles"></div>
+            <div class="labelrow"><h3>Colour palette</h3><span id="palette-name"></span></div>
+            <div id="palettes">
+              <label class="custom" title="Custom accent colour"><input type="color" id="colour" aria-label="Custom accent colour" value="#244fff"><svg><use href="#plus"/></svg></label>
+            </div>
+            <div class="logo-colours" hidden>
+              <h3>From your logo</h3>
+              <div class="schemes"></div>
+            </div>
+            <div class="tint-control">
+              <label for="tint">Photo tint</label>
+              <input type="range" id="tint" min="0" max="100" step="5" value="40">
+              <output id="tint-value" for="tint"></output>
+            </div>
+          </section>
+          <section id="layout" hidden>
+            <div id="design-tools" class="switcher" role="group" aria-label="Design controls">
+              <button type="button" aria-controls="structure" aria-pressed="true">Layout</button>
+              <button type="button" aria-controls="lettering" aria-pressed="false">Type &amp; buttons</button>
+              <button type="button" aria-controls="finishes" aria-pressed="false">Finishes</button>
+            </div>
+            <div id="structure">
+              <h3>Opening section</h3>
+              <div id="layouts" class="tiles"></div>
+              <h3>Navigation</h3>
+              <div id="menus" class="tiles"></div>
+            </div>
+            <div id="lettering" hidden>
+              <h3>Heading style</h3>
+              <div id="fonts" class="tiles"></div>
+              <h3>Button shape</h3>
+              <div id="corners" class="tiles"></div>
+              <h3>Button style</h3>
+              <div id="buttons" class="tiles"></div>
+            </div>
+            <div id="finishes" hidden>
+              <h3>Page background</h3>
+              <div id="surfaces" class="tiles"></div>
+              <h3>Photography</h3>
+              <div id="photos" class="tiles"></div>
+              <h3>Feature highlights</h3>
+              <div id="strips" class="tiles"></div>
+            </div>
+          </section>
+          <section id="features" hidden>
+            <label for="size">How much space do you need?</label>
+            <select id="size">
+              <option>One page</option><option>2–3 pages</option><option>4–5 pages</option><option>More than 5 pages</option><option selected>Help me decide</option>
+            </select>
+            <p class="included">Includes mobile and desktop checks, basic SEO and one revision. You supply the words and images.</p>
+            <h3>What should visitors find?</h3>
+            <p id="feature-tip" hidden></p>
+            <div id="blocks" class="tiles"></div>
+            <h3>Launch &amp; support</h3>
+            <p class="included">Launch includes one domain connection. Hosting and mailbox subscriptions are separate.</p>
+            <div id="extras"></div>
+            <p id="fit"></p>
+          </section>
+          <section id="details" hidden>
+            <label for="project">What do you need?</label>
+            <select id="project">
+              <option>New website</option><option>Redesign an existing site</option><option>Landing page UX review only</option><option>Business email &amp; DNS only</option>
+            </select>
+            <p id="scope-note"></p>
+            <div id="email-choices" hidden>
+              <label for="email-type">Email setup</label>
+              <select id="email-type">
+                <option>Help me decide</option><option>Forwarding only</option><option>One mailbox &amp; DNS</option>
+              </select>
+            </div>
+            <label for="business">Business name</label>
+            <input id="business" autocomplete="organization" placeholder="Your name or trading name" maxlength="60">
+            <label for="address">Website or preferred domain</label>
+            <input id="address" placeholder="e.g. example.co.uk" maxlength="160" autocapitalize="none" spellcheck="false">
+            <a class="domain" href="domains.html">Search for a domain →</a>
+            <label for="goal">Main goal</label>
+            <select id="goal">
+              <option value="">Help me decide</option><option>Get enquiries</option><option>Get calls</option><option>Show my work</option><option>Share information</option><option>Direct visitors to a booking link</option>
+            </select>
+            <div id="materials">
+              <h3>What do you already have?</h3>
+              <div class="tiles" id="ready"></div>
+            </div>
+            <label for="notes">Tell Adam about your project</label>
+            <textarea id="notes" rows="4" maxlength="600"></textarea>
+            <label for="name">Your name</label>
+            <input id="name" maxlength="60" autocomplete="name" placeholder="How should Adam address you?">
+            <small>Please leave out passwords and private account details.</small>
+          </section>
+          <section id="review" hidden>
+            <div id="summary"></div>
+            <div id="attach-note" hidden>
+              <strong id="attachment-count"></strong>
+              <div id="attachment-strip"></div>
+              <small id="attachment-info"></small>
+            </div>
+            <button type="button" class="btn whatsapp-draft" aria-describedby="whatsapp-images"><svg class="wa-mark" aria-hidden="true"><use href="#wa-mark"/></svg><span>Open WhatsApp with brief</span></button>
+            <p id="whatsapp-images" hidden></p>
+            <p>Or <span id="delivery-note"></span> <a id="email" href="mailto:mail@adamj.link">mail@adamj.link</a>.</p>
+            <div id="reply-field" hidden>
+              <label for="reply">Where can Adam reply?</label>
+              <input type="email" id="reply" autocomplete="email" maxlength="254" placeholder="you@example.co.uk" disabled>
+            </div>
+            <div class="utilities">
+              <button type="button" id="whatsapp-text" hidden>Open Adam’s WhatsApp chat (text only)</button>
+              <button type="button" class="copy">Copy brief</button>
+              <button type="button" id="save">Download text</button>
+              <button type="button" id="save-email" hidden>Download email with images</button>
+            </div>
+            <div role="status" id="status" tabindex="-1"></div>
+          </section>
+        </div>
+        <div class="checkout">
+          <button type="button" id="estimate" aria-haspopup="dialog" aria-controls="costs">
+            <span id="running" aria-live="polite" aria-atomic="true">
+              <span id="estimate-label"></span>
+              <strong id="total"></strong>
+              <span id="balance"></span>
+            </span>
+            <span class="breakdown">Breakdown &amp; budget <svg viewBox="0 0 24 24"><path d="m6 15 6-6 6 6"/></svg></span>
+          </button>
+          <div class="controls">
+            <button id="back" type="button" aria-label="Back"><svg class="reverse"><use href="#arrow"/></svg></button>
+            <button id="next" type="button"><span></span><svg><use href="#arrow"/></svg></button>
+            <button id="send" hidden><span>Open email app</span> <svg><use href="#arrow"/></svg></button>
+          </div>
+        </div>
+      </form>
+    </div>
+  </main>
+  <dialog id="planner" aria-labelledby="planner-title">
+    <button class="close" aria-label="Close budget planner"><svg><use href="#plus"/></svg></button>
+    <h2 id="planner-title">Plan my website</h2>
+    <p>Set a limit and I’ll suggest a mix of pages and features. Your budget stays out of the brief.</p>
+    <form id="planner-form">
+      <label for="limit">What’s your budget?</label>
+      <div class="money"><span aria-hidden="true">£</span><input id="limit" type="number" inputmode="decimal" min="0" step="0.01" required placeholder="Enter an amount" autofocus></div>
+      <div class="presets" role="group" aria-label="Quick budgets">
+        <button type="button" value="100">£100</button>
+        <button type="button" value="150">£150</button>
+        <button type="button" value="200">£200</button>
+        <button type="button" value="300">£300</button>
+      </div>
+      <label for="priority">What matters most?</label>
+      <select id="priority"></select>
+      <label for="publish">Who will get the site online?</label>
+      <select id="publish">
+        <option value="auto">Include launch if it fits</option>
+        <option value="required">I need AJ to launch it</option>
+        <option value="self">I’ll publish it myself</option>
+      </select>
+      <div id="suggestion" role="status" aria-atomic="true" hidden>
+        <div><strong id="plan-name"></strong><strong id="plan-cost"></strong></div>
+        <p id="plan-balance"></p>
+        <p id="plan-reason"></p>
+        <p id="plan-sections"></p>
+        <p id="plan-extras"></p>
+        <p id="plan-removed"></p>
+      </div>
+      <p id="plan-note"></p>
+      <button id="apply-plan" class="btn blue" disabled>Use this suggestion <svg><use href="#arrow"/></svg></button>
+    </form>
+  </dialog>
+  <dialog id="costs" aria-labelledby="cost-title">
+    <button class="close" aria-label="Close estimate"><svg><use href="#plus"/></svg></button>
+    <h2 id="cost-title">Price breakdown</h2>
+    <div id="items"></div>
+    <p id="terms"></p>
+    <label for="budget">Your budget in £ <span>(optional)</span></label>
+    <input id="budget" type="number" inputmode="decimal" min="0" step="0.01" placeholder="e.g. 200">
+    <div id="budget-result" role="status"></div>
+    <p>Your budget stays in this tab and won’t appear in your brief.</p>
+    <button id="suggest" class="btn blue">Suggest a setup for my budget</button>
+    <button id="done" class="btn blue">Back to your choices</button>
+  </dialog>
+  <dialog id="info" aria-labelledby="info-title">
+    <button class="close" aria-label="Close"><svg><use href="#plus"/></svg></button>
+    <h2 id="info-title">How it works</h2>
+    <p>Choose your business type for a matching example, suggested styles and features. Use Branding to add your own words and lettering. Under Logo &amp; photos you can try your own images and pick colours from your logo.</p>
+    <p>Adjust the photo tint to match your palette, or move it to zero to remove the tint. Lock an example to compare designs with the same photo.</p>
+    <p>The examples are for illustration. Use the curved arrow to undo a design change. Your chosen settings go into the brief for Adam.</p>
+    <p>All styles and layouts are included. Start with a budget to get a suggestion based on your goal, or choose pages and extras yourself under Features. Open the breakdown to check each cost.</p>
+    <p>Check your brief and send it to Adam for a free quote. Nothing is ordered or sent automatically.</p>
+  </dialog>
+  <dialog id="catalogue" aria-labelledby="catalogue-title">
+    <button class="close" aria-label="Close services"><svg aria-hidden="true"><use href="#plus"/></svg></button>
+    <h2 id="catalogue-title"><span><img src="assets/spyder.svg" alt="" width="21" height="21">Spyder Web</span>Choose a service</h2>
+    <button data-project="0">
+      <svg viewBox="0 0 48 48" aria-hidden="true">
+        <rect x="5" y="8" width="36" height="29" rx="4" fill="white"/>
+        <path d="M5 15h36M10 11.5h.1m4.4 0h.1M11 21h12m-12 5h7"/>
+        <path stroke="white" stroke-width="1.4" fill="currentColor" d="m23 21 22 9-9 3 6 8-5 4-6-9-4 7Z"/>
+      </svg>
+      <span><strong>Website design</strong>Preview your layout and colours. Plan an enquiry form and basic SEO.</span>
+    </button>
+    <button data-project="1">
+      <svg viewBox="0 0 48 48" aria-hidden="true">
+        <rect x="8" y="5" width="22" height="38" rx="4" fill="white"/>
+        <path d="M14 12h10m-10 5h6m-3 21h4"/>
+        <path d="m20 27 16-16q2-2 4 0l2 2q2 2 0 4L26 33l-8 2Z" fill="white"/>
+        <path d="m20 27 6 6-8 2Zm13-13 6 6 4-4-6-6Z" fill="currentColor"/>
+      </svg>
+      <span><strong>Website redesign</strong>Give your site a fresh look and make it easier to use on mobile.</span>
+    </button>
+    <button data-project="2">
+      <svg viewBox="0 0 48 48" aria-hidden="true">
+        <rect x="6" y="5" width="27" height="35" rx="4" fill="white"/>
+        <path d="M12 12h15m-15 6h7m-7 6h3m-3 6h3"/>
+        <path d="m35 33 7 7" stroke-width="5"/>
+        <circle cx="29" cy="27" r="9" fill="white"/><path d="m25 27 3 3 5-6"/>
+      </svg>
+      <span><strong>Landing page UX review</strong>See the top three fixes for mobile and desktop in a marked-up PDF.</span>
+    </button>
+    <button data-project="3">
+      <svg viewBox="0 0 48 48" aria-hidden="true">
+        <rect x="5" y="11" width="36" height="27" rx="4" fill="white"/>
+        <path d="m6 14 15 12q2 2 4 0l15-12"/>
+        <circle cx="36" cy="33" r="9" fill="currentColor"/><path stroke="white" d="m32 33 3 3 5-6"/>
+      </svg>
+      <span><strong>Business email &amp; DNS</strong>Set up mailboxes, aliases or forwarding on your domain.</span>
+    </button>
+    <a href="domains.html">
+      <svg viewBox="0 0 48 48" aria-hidden="true">
+        <circle cx="24" cy="24" r="18" fill="white"/><ellipse cx="24" cy="24" rx="8" ry="18"/>
+        <path d="M6 24h36M10 13q14 6 28 0M10 35q14-6 28 0"/>
+      </svg>
+      <span><strong>Domain search &amp; registration</strong>Check a .co.uk or .com name and compare yearly prices.</span>
+    </a>
+  </dialog>
+  <dialog id="enlarged" aria-label="Expanded website preview"></dialog>
+</body>
+</html>

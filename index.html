@@ -1,16 +1,176 @@
 <!doctype html>
 <html lang="en-GB">
-  <head>
-    <meta charset="UTF-8" />
-    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <meta
-      name="description"
-      content="Local computer repairs, Wi-Fi help, device setup, website design, and digital support for homes and small businesses in Fife."
-    />
-    <title>AJ Digital Services | Friendly Tech Help in Fife</title>
-  </head>
-  <body>
-    <div id="root"></div>
-    <script type="module" src="/src/main.jsx"></script>
-  </body>
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>AJ Digital Services | Tech support &amp; web design in Fife</title>
+  <meta name="description" content="Get help from Adam in Fife with computer problems, Wi-Fi, small business websites and email setup. Tell me what you need for a free quote.">
+  <link rel="icon" href="assets/aj.svg" type="image/svg+xml">
+  <link rel="preload" href="assets/dm-sans.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="stylesheet" href="styles.css">
+  <script src="site.js" defer></script>
+</head>
+<body id="top">
+  <svg xmlns="http://www.w3.org/2000/svg" class="symbols" aria-hidden="true">
+    <symbol id="out" viewBox="0 0 24 24"><path d="M5 19 19 5M6 5h13v13"/></symbol>
+    <symbol id="down" viewBox="0 0 24 24"><path d="M12 3v18m-7-7 7 7 7-7"/></symbol>
+    <symbol id="plus" viewBox="0 0 24 24"><path d="M4 12h16M12 4v16"/></symbol>
+    <symbol id="envelope" viewBox="0 0 24 24"><rect x="2" y="4" width="20" height="16" rx="3"/><path d="m3 6 8 6q1 1 2 0l8-6"/></symbol>
+  </svg>
+  <a class="skip" href="#main">Skip to content</a>
+  <header>
+    <div class="wrap bar">
+      <a class="brand" href="#top"><img src="assets/aj.svg" width="56" height="38" alt="AJ">Digital Services</a>
+      <nav id="navigation" aria-label="Main">
+        <a href="#services">Services</a>
+        <a href="domains.html">Domains</a>
+        <a href="spyder-web.html">Spyder Web</a>
+        <a href="#about">About me</a>
+        <a href="#faqs">FAQs</a>
+      </nav>
+      <a class="btn dark" href="#contact">Get in touch <svg aria-hidden="true"><use href="#out"/></svg></a>
+      <button class="menu" aria-controls="navigation" aria-expanded="false" aria-label="Toggle navigation">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M2 7h20M2 17h20"/></svg>
+      </button>
+    </div>
+  </header>
+  <main id="main">
+    <section class="wrap hero" aria-labelledby="intro">
+      <div>
+        <p class="location">
+          <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M20 10c0 5-8 12-8 12S4 15 4 10a8 8 0 1 1 16 0Z"/><circle cx="12" cy="10" r="2.8"/></svg>
+          Based in Fife, Scotland
+        </p>
+        <h1 id="intro">Tech support<br><span>&amp; web design.</span></h1>
+        <p class="lead">Friendly, one-to-one help with computers, websites and everyday tech for homes and small businesses across Fife.</p>
+        <div class="actions">
+          <a href="#contact" class="btn blue">Get a free quote <svg aria-hidden="true"><use href="#out"/></svg></a>
+          <a href="spyder-web.html" class="btn outline">Design your website <svg aria-hidden="true"><use href="#out"/></svg></a>
+        </div>
+      </div>
+      <div class="art"><img src="assets/aj-laptop.png" alt="" width="1402" height="1122" fetchpriority="high"></div>
+    </section>
+    <section class="wrap section" id="services">
+      <h2>How I can help<svg class="rays" viewBox="0 0 39 38" aria-hidden="true"><path d="m5 17 5-14m6 20L31 9m-9 24 14-3"/></svg></h2>
+      <div class="grid">
+        <article class="service sky">
+          <svg class="icon" viewBox="0 0 48 48" aria-hidden="true">
+            <rect x="4" y="6" width="40" height="29" rx="4"/><path d="M19 35 17 42h14l-2-7M4 28h40M16 18l5 4 10-10"/>
+          </svg>
+          <h3><button type="button" data-service="Tech support">Tech support <svg aria-hidden="true"><use href="#out"/></svg></button></h3>
+          <p>Get a slow laptop moving again, fix patchy Wi-Fi or set up a new computer.</p>
+          <ul hidden>
+            <li>Troubleshooting Windows errors and slow start-ups</li>
+            <li>Connecting printers and improving Wi-Fi coverage</li>
+            <li>Moving files and setting up backups on a new device</li>
+          </ul>
+        </article>
+        <article class="service peach">
+          <svg class="icon" viewBox="0 0 48 48" aria-hidden="true">
+            <rect x="3" y="6" width="42" height="36" rx="4"/><path d="M3 16h42M10 11h.25m5.5 0H16m0 8"/><path d="m17 24-5 5 5 5m14-10 5 5-5 5m-5-12-4 14"/>
+          </svg>
+          <h3><a href="spyder-web.html">Spyder Web <svg aria-hidden="true"><use href="#out"/></svg></a></h3>
+          <p>Design a new website or refresh an existing one. Try styles, colours and layouts in a live preview.</p>
+        </article>
+        <article class="service mint">
+          <svg class="icon" viewBox="0 0 48 48" aria-hidden="true">
+            <path d="M24 39H8a5 5 0 0 1-5-5V14a5 5 0 0 1 5-5h30a5 5 0 0 1 5 5v8M5 12l15 12q3 2 6 0l15-12"/>
+            <circle cx="36" cy="34" r="9"/><path d="m32 34 3 3 5-6"/>
+          </svg>
+          <h3><a href="domains.html">Domains &amp; email <svg aria-hidden="true"><use href="#out"/></svg></a></h3>
+          <p>Search for a domain, request registration and get help setting up your business email.</p>
+        </article>
+      </div>
+    </section>
+    <section class="wrap section" id="process">
+      <h2>How it works</h2>
+      <ol class="grid steps">
+        <li><h3>Tell me what’s up</h3><p>Describe the problem or the site you have in mind. A few sentences are enough to start.</p></li>
+        <li><h3>Get a free quote</h3><p>I’ll talk you through your options, what’s included and what it costs before you decide.</p></li>
+        <li><h3>Get it sorted</h3><p>We’ll agree a time, I’ll do the work and we’ll check everything together.</p></li>
+      </ol>
+    </section>
+    <section class="wrap about" id="about">
+      <h2>Hi, I’m Adam.</h2>
+      <div>
+        <p>I’m a web developer based in Fife. I build websites for local businesses and help people get more out of the tech they already own.</p>
+        <p>Whether your printer’s gone offline or you’re starting a business, I’ll be the person you speak to and the one doing the work.</p>
+        <a class="text-link" href="https://adamj.link/projects/">See my projects <svg aria-hidden="true"><use href="#out"/></svg></a>
+      </div>
+    </section>
+    <section class="wrap section split" id="faqs">
+      <h2>Common questions</h2>
+      <div>
+        <details>
+          <summary>Can you help me remotely?</summary>
+          <p>Yes. I can talk you through many problems by email or over a call. If something needs a visit, tell me which town in Fife you’re in so I can check travel and cost.</p>
+        </details>
+        <details>
+          <summary>How much will it cost?</summary>
+          <p>It depends on the job. Tell me what you need and I’ll give you a free quote. I’ll explain any separate costs, such as parts or hosting, before we start.</p>
+        </details>
+        <details>
+          <summary>Do I need a domain before we start?</summary>
+          <p>No. We can plan your website first. You can <a href="domains.html">search for a domain</a> here or use one you already own.</p>
+        </details>
+        <details>
+          <summary>Can you work on a website I already have?</summary>
+          <p>Yes. <a href="spyder-web.html">Plan a redesign with Spyder Web</a> or <a href="spyder-web.html?service=ux">request a UX review</a> of one public page. You’ll get an annotated PDF showing the page at desktop and mobile widths, with three changes to prioritise.</p>
+        </details>
+      </div>
+    </section>
+    <section id="contact">
+      <div class="wrap section split">
+        <div>
+          <h2>Get a free quote<svg class="rays" viewBox="0 0 39 38" aria-hidden="true"><path d="m5 17 5-14m6 20L31 9m-9 24 14-3"/></svg></h2>
+          <div class="contact-links">
+            <a href="mailto:mail@adamj.link">
+              <svg class="channel" aria-hidden="true"><use href="#envelope"/></svg>
+              <strong>Email</strong><span id="email">mail@adamj.link</span>
+              <svg aria-hidden="true"><use href="#out"/></svg>
+            </a>
+            <a href="https://wa.me/447396961595" target="_blank" rel="noopener noreferrer">
+              <svg class="channel wa-mark" aria-hidden="true"><use href="#wa-mark"/></svg>
+              <strong>WhatsApp</strong><span>07396 961 595</span>
+              <svg aria-hidden="true"><use href="#out"/></svg>
+            </a>
+          </div>
+        </div>
+        <form>
+          <h3>Or draft a message</h3>
+          <label for="name">Your name</label>
+          <input id="name" autocomplete="name" maxlength="80" required pattern=".*\S.*">
+          <label for="service">What can I help with?</label>
+          <select id="service">
+            <option>Tech support</option>
+            <option>Web design</option>
+            <option>Landing page UX review</option>
+            <option>Business email &amp; DNS</option>
+            <option>Domains &amp; email</option>
+            <option value="" selected>Something else / not sure</option>
+          </select>
+          <label for="message">A few details</label>
+          <textarea id="message" rows="3" maxlength="750" placeholder="e.g. My laptop takes ages to start up." aria-describedby="privacy" required></textarea>
+          <p id="privacy"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="5" y="10" width="14" height="11" rx="2"/><path d="M8 10V7a4 4 0 0 1 8 0v3m-4 5v2"/></svg>Leave out passwords and sensitive details.</p>
+          <div class="actions">
+            <button class="btn dark" type="submit"><svg aria-hidden="true"><use href="#envelope"/></svg>Open email</button>
+            <button class="btn whatsapp-draft" type="submit" value="whatsapp"><svg class="wa-mark" aria-hidden="true"><use href="#wa-mark"/></svg>Open WhatsApp</button>
+            <button class="copy" type="button"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="8" y="8" width="13" height="13" rx="2"/><path d="M15 5a2 2 0 0 0-2-2H5a2 2 0 0 0-2 2v8a2 2 0 0 0 2 2"/></svg>Copy message</button>
+          </div>
+          <p id="status" role="status"></p>
+        </form>
+      </div>
+    </section>
+  </main>
+  <footer class="wrap">
+    <a class="brand" href="#top"><img src="assets/aj.svg" width="56" height="38" alt="AJ">Digital Services</a>
+    <a class="text-link" href="#top">Back to top <svg aria-hidden="true"><use href="#down"/></svg></a>
+  </footer>
+  <dialog aria-labelledby="service-title">
+    <button class="close" aria-label="Close details"><svg aria-hidden="true"><use href="#plus"/></svg></button>
+    <h2 id="service-title"></h2>
+    <div id="scope"></div>
+    <a class="btn blue" href="#contact">Get a free quote <svg aria-hidden="true"><use href="#out"/></svg></a>
+  </dialog>
+</body>
 </html>
