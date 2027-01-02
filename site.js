@@ -27,26 +27,88 @@ document.addEventListener('keydown', event => {
 function setupHome() {
   const dialog = document.querySelector('dialog');
   const service = document.querySelector('#service');
-  const title = document.querySelector('#service-title');
   const statusLine = document.querySelector('#status');
-  document.querySelectorAll('[data-service]').forEach(button => {
+  const form = document.querySelector('form');
+  const message = document.querySelector('#message');
+  const choices = document.querySelector('#service-options');
+  const support = 'Tech support';
+  const [computer,web,mail] = document.querySelectorAll('.service .icon');
+  const services = {
+    'Tech support': ['Tech support', computer],
+    'Web design': ['Web design', web],
+    'Landing page UX review': ['UX review', '<circle cx="10" cy="10" r="7"/><path d="m15 15 6 6"/>'],
+    'Business email & DNS': ['Business email', mail],
+    'Domains & email': ['Domains', '<circle cx="12" cy="12" r="10"/><ellipse cx="12" cy="12" rx="4" ry="10"/><path d="M2 12h20"/>'],
+    '': ['Something else', '<path d="M5 12h.1m7 0h.1m7 0h.1" stroke-width="3"/>']
+  };
+  for (const option of service.options) {
+    const button = document.createElement('button');
+    button.type = 'button';
+    button.value = option.value;
+    const [label, symbol] = services[option.value];
+    if (typeof symbol==='string') button.innerHTML = '<svg viewBox="0 0 24 24" aria-hidden="true">'+symbol+'</svg>';
+    else button.append(symbol.cloneNode(true));
+    button.append(label);
     button.addEventListener('click', () => {
-      title.textContent = button.dataset.service;
-      const list = button.closest('article').querySelector('ul').cloneNode(true);
-      list.hidden = false;
-      document.querySelector('#scope').replaceChildren(list);
-      dialog.showModal();
+      service.value = option.value;
+      service.dispatchEvent(new Event('input', {bubbles:true}));
     });
+    choices.append(button);
+  }
+  let suggested = '';
+  function syncChoice() {
+    for (const button of choices.children) button.setAttribute('aria-pressed', button.value===service.value);
+    if (service.value!==support && message.value===suggested) {
+      message.value = suggested = '';
+      message.setCustomValidity('');
+    }
+  }
+  service.addEventListener('input', syncChoice);
+  syncChoice();
+  function chooseSupport(issue) {
+    service.value = support;
+    syncChoice();
+    statusLine.textContent = '';
+    if (issue !== undefined && (!message.value.trim() || message.value === suggested)) {
+      message.value = suggested = issue;
+      message.setCustomValidity('');
+    }
+  }
+  for (const link of document.querySelectorAll('[data-issue]')) {
+    link.addEventListener('click', () => chooseSupport(link.dataset.issue));
+  }
+  const help = new URLSearchParams(location.search).get('help');
+  if (['laptop','wifi','printer'].includes(help)) {
+    chooseSupport(document.getElementById(help).querySelector('[data-issue]').dataset.issue);
+  }
+  if (help === 'tech') chooseSupport();
+  const enquiry = { web:'Web design', email:'Business email & DNS', domain:'Domains & email' };
+  if (Object.hasOwn(enquiry, help)) {
+    service.value = enquiry[help];
+    syncChoice();
+  }
+  function openGuide() {
+    const guide = document.getElementById(location.hash.slice(1));
+    if (guide?.matches('#fixes details')) guide.open = true;
+  }
+  openGuide();
+  window.addEventListener('hashchange',openGuide);
+  const techHelp = document.querySelector('#tech-help');
+  const phoneLayout = matchMedia('(max-width:740px)');
+  const updateTarget = () => techHelp.setAttribute('aria-haspopup',phoneLayout.matches ? 'false' : 'dialog');
+  updateTarget();
+  phoneLayout.addEventListener('change',updateTarget);
+  techHelp.addEventListener('click', event => {
+    if (phoneLayout.matches) return chooseSupport();
+    event.preventDefault();
+    dialog.showModal();
   });
   dialog.querySelector('.close').addEventListener('click', () => dialog.close());
   dialog.querySelector('a').addEventListener('click', () => {
-    service.value = title.textContent;
-    statusLine.textContent = '';
+    chooseSupport(dialog.querySelector('input:checked')?.value);
     dialog.close();
   });
 
-  const form = document.querySelector('form');
-  const message = document.querySelector('#message');
   function quoteBody() {
     const name = document.querySelector('#name').value.trim();
     return ['Hi Adam,', '', 'Could you give me a quote for the following?', '',
@@ -97,10 +159,38 @@ function setupDraft(form, subject, body) {
 
 if (document.querySelector('#service-title')) setupHome();
 
+const wifiDemo = document.querySelector('.wifi-demo');
+if (wifiDemo) {
+  const positions = wifiDemo.querySelectorAll('button');
+  const caption = wifiDemo.querySelector('p');
+  const closed = caption.textContent;
+  positions.forEach((button, index) => {
+    button.addEventListener('click', () => {
+      wifiDemo.classList.toggle('open-air', index === 1);
+      positions.forEach(item => item.setAttribute('aria-pressed', String(item === button)));
+      caption.textContent = index === 0 ? closed :
+        'A higher, open position can help the signal reach further. Try the same room again.';
+    });
+  });
+}
+
+// Carry the selected business example into a new Spyder Web brief.
+const sampleButtons = document.querySelectorAll('.samples button');
+for (const button of sampleButtons) {
+  button.addEventListener('click', () => {
+    for (const item of sampleButtons) {
+      item.setAttribute('aria-pressed', String(item === button));
+      document.getElementById(item.getAttribute('aria-controls')).hidden = item !== button;
+    }
+    const example = button.getAttribute('aria-controls').slice('sample-'.length);
+    document.querySelector('[data-planner]').hash = 'example=' + example;
+  });
+}
+
+// WhatsApp mark from Simple Icons v13, https://simpleicons.org/
 document.querySelector('.symbols').insertAdjacentHTML('beforeend', `
   <symbol id="wa-mark" viewBox="0 0 24 24" fill="currentColor" stroke="none">
-    <path fill-rule="evenodd" d="M12 1a11 11 0 1 1-5.3 20.64L.8 23.2l1.59-5.75A11 11 0 0 1 12 1Zm0 1.96a9.04 9.04 0 0 0-7.62 13.9l.23.36-.94 3.27 3.39-.89.34.2A9.04 9.04 0 1 0 12 2.96Z"/>
-    <path d="M8.1 6.6c.2-.2.5-.3.8-.3h.65c.32 0 .48.1.64.49l1.02 2.45c.13.3.09.55-.08.78l-.88 1.1c-.15.18-.18.36-.05.58a9.1 9.1 0 0 0 4.07 3.55c.25.1.43.07.6-.14l1.11-1.36c.19-.24.4-.28.7-.15l2.35 1.13c.32.16.41.28.39.6-.05.84-.42 1.64-1.04 2.1-.94.69-2 .87-3.36.44-3.55-1.12-5.73-3.34-7.47-6.06-1.13-1.78-1.02-3.76.55-5.21Z" transform="translate(.25 .4) scale(.94)"/>
+    <path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 00-3.48-8.413Z"/>
   </symbol>`);
 const whatsapp = document.createElement('a');
 whatsapp.className = 'whatsapp';
@@ -111,6 +201,14 @@ whatsapp.setAttribute('aria-label', 'Message Adam on WhatsApp (opens in a new ta
 whatsapp.innerHTML = '<svg aria-hidden="true"><use href="#wa-mark"/></svg>';
 const checkoutControls = document.querySelector('.checkout .controls');
 (checkoutControls || document.body).append(whatsapp);
+
+for (const target of document.querySelectorAll('nav, .about-actions')) {
+  const link = whatsapp.cloneNode(true);
+  link.setAttribute('aria-label','Message me on WhatsApp (opens in a new tab)');
+  link.className = target===navigation ? 'phone-only chat-link' : 'chat-link';
+  link.append('Message me on WhatsApp');
+  target.append(link);
+}
 
 const contact = document.querySelector('#contact');
 if (contact) {

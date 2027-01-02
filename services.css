@@ -1,0 +1,97 @@
+main.wrap { padding-block:clamp(40px,5vw,76px) }
+.intro { display:grid; grid-template-columns:46% 49%; gap:26px 5%; align-items:center }
+.intro h1 { font-size:clamp(42px,5.3vw,76px); line-height:1.04 }
+.intro .lead { max-width:500px; margin:22px 0 26px }
+.intro .location { color:#254fc6; margin-bottom:14px }
+.intro > img { width:100%; height:auto }
+.intro .mock { grid-area:1 / 2 / 3; align-self:center }
+.intro:has(.mock) { align-items:end }
+.intro > .actions { align-self:start }
+.intro .text-link, .pair .text-link { min-height:44px; color:#123fce }
+figure { margin:0; border-radius:32px; text-align:center; padding:24px }
+figcaption { font-weight:730; letter-spacing:-.035em; font-size:24px }
+.house { position:relative; margin:0 auto 12px; max-width:445px }
+.house img { width:100%; height:auto; display:block }
+.house .router { position:absolute; stroke:none; top:68%; left:21%; width:11%; height:16% }
+.house .bars { position:absolute; width:10%; height:15%; left:59%; top:34%; stroke:#bd3d19; stroke-width:9 }
+.extra { stroke:#b8cae2 }
+.open-air .router { top:54%; left:25% }
+.open-air .bars, .open-air .extra { stroke:#078560 }
+@media(prefers-reduced-motion:no-preference) {
+  .router { transition:top .35s,left .35s }
+  .extra { transition:stroke .3s .15s }
+}
+.switch { display:flex; width:fit-content; margin:14px auto; background:white; padding:4px; border-radius:26px }
+.switch button { min-height:44px; padding:6px 16px; border-radius:24px; font-weight:670 }
+.switch button[aria-pressed=true] { background:var(--blue); color:white }
+.switch button:hover { text-decoration:underline }
+.wifi-demo p { max-width:390px; margin:auto; min-height:3.2em }
+.address-demo { padding-block:40px }
+.address-demo img { display:block; margin:auto; width:58%; max-width:270px; height:auto }
+.address-demo figcaption { color:#135843; font-size:16px; letter-spacing:0; font-weight:560; margin-top:16px }
+.letter { display:flex; align-items:center; text-align:left; background:white; border-radius:20px; box-shadow:0 10px 28px #085c4221; padding:20px; gap:15px; width:fit-content; max-width:100%; margin:-12px auto 0; position:relative; font-size:clamp(16px,1.5vw,22px); letter-spacing:-.035em }
+.letter svg, .route svg { color:var(--blue); width:2em; height:2em; stroke-width:1.8 }
+.letter span { display:block; overflow-wrap:anywhere }
+.letter strong { color:#027557 }
+.options, .pair { margin-top:clamp(38px,5vw,72px); border-top:1px solid var(--line); padding-top:clamp(34px,4vw,56px) }
+.options h2, .next-step h2 { font-size:clamp(32px,3.2vw,46px); text-wrap:balance }
+.options .grid { grid-template-columns:repeat(auto-fit,minmax(min(260px,100%),1fr)); gap:18px }
+.options .grid > * { display:flex; flex-direction:column; align-items:flex-start; padding:clamp(22px,2.2vw,34px); border-radius:24px }
+.options .object { stroke:none; width:94px; height:82px; margin-bottom:17px; filter:drop-shadow(0 5px 4px #1c30652b) }
+.options a:hover { text-decoration:underline; text-underline-offset:4px }
+.options .grid p { margin-top:8px }
+.options .grid a p { margin:0 0 16px }
+.options .grid strong { font-size:19px; letter-spacing:-.025em }
+.options .grid a strong { margin-top:auto; font-size:17px }
+.pages, .route { display:flex; margin-bottom:24px; align-items:center }
+.route { gap:12px; font-size:clamp(18px,1.7vw,24px); font-weight:700; letter-spacing:-.04em }
+.pages i { width:62px; height:70px; border-radius:10px; background:white; box-shadow:0 4px 14px #142b5b21; transform:rotate(5deg); border:2px solid #fff }
+.pages i+i { margin-left:-30px }
+.pages i::before, .pages i::after { content:""; display:block; background:var(--accent); margin:7px; height:28px; border-radius:5px }
+.pages i::after { height:4px; background:#8393b1; box-shadow:0 9px #c5cee0 }
+.note { font-size:17px; max-width:780px; margin-top:22px }
+.note a { text-decoration:underline; text-underline-offset:3px; color:#103fcf }
+.pair { display:grid; grid-template-columns:1fr 1fr; gap:8% }
+.pair h2, .next-step h2 { font-size:clamp(28px,2.7vw,40px) }
+.pair p, .next-step p { font-size:18px; margin-top:12px; max-width:55ch }
+.pair .text-link { margin-top:12px }
+.comparison { display:grid; gap:14px; align-content:center }
+.comparison div { display:flex; align-items:center; justify-content:space-between; padding:24px; background:#fff0e1; border-radius:22px; font-size:18px }
+.comparison div+div { background:#daf7ef }
+.comparison span { background:white; padding:14px 22px; border-radius:30px; font-size:16px; font-weight:650 }
+.comparison div+div span { background:var(--blue); color:white }
+.next-step { display:flex; align-items:center; justify-content:space-between; gap:28px; margin-top:clamp(40px,5vw,76px); padding:4%; background:linear-gradient(120deg,#101831,#1d3477); color:white; border-radius:26px }
+.next-step p { color:#ebf1ff }
+.next-step .btn { flex:none; background:white; color:var(--ink) }
+.next-step .btn:hover { background:#e8efff }
+@media(min-width:741px) and (max-width:950px) {
+  .options .grid:has(> :nth-child(3)) { grid-template-columns:repeat(3,1fr); gap:12px }
+  .options .grid > * { padding:18px }
+  .switch button { font-size:15px; padding:5px 10px }
+  .pages i { width:54px }
+  .pages i+i { margin-left:-25px }
+  .letter { gap:9px; padding:14px }
+  .letter svg { width:25px }
+}
+@media(max-width:740px) {
+  main.wrap { padding:30px 0 10px }
+  .intro, .pair, .options .grid { grid-template-columns:100%; gap:26px }
+  .options .grid { gap:13px; margin-top:20px }
+  .intro .mock { grid-area:auto }
+  .intro h1 { font-size:min(11.8vw,60px) }
+  .intro .lead, .pair p, .next-step p { font-size:17px }
+  .intro .lead { margin:16px 0 20px }
+  .intro .btn, .next-step .btn { font-size:16px; padding-inline:16px }
+  .intro .actions { gap:8px 16px }
+  figure { padding:18px 12px; border-radius:22px }
+  figcaption { font-size:22px }
+  .switch button { padding-inline:10px; font-size:15px }
+  .address-demo { padding-block:24px }
+  .letter { padding:14px; gap:8px }
+  .letter svg { width:26px }
+  .options .grid a { display:grid; grid-template-columns:60px 1fr; column-gap:16px; padding:18px }
+  .options .grid .object { grid-row:span 3; width:100%; height:60px; margin:auto }
+  .comparison div { padding:16px; font-size:16px }
+  .comparison span { padding:12px; font-size:15px }
+  .next-step { flex-direction:column; align-items:flex-start; gap:20px; padding:24px }
+}

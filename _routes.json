@@ -1,0 +1,5 @@
+{
+  "version": 1,
+  "include": ["/*"],
+  "exclude": ["/assets/*", "/styles.css", "/home.css", "/services.css", "/help.css", "/help.js", "/site.js", "/domains.css", "/domains.js", "/spyder-web.css", "/spyder-web.js", "/spyder-design.js", "/spyder-page.js", "/spyder-page.css"]
+}

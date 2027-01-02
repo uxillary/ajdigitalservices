@@ -5,12 +5,13 @@
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>Domain search &amp; registration | AJ Digital Services</title>
   <meta name="description" content="Search for a .co.uk or .com domain, compare annual prices and request registration with Adam at AJ Digital Services in Fife.">
+  <link rel="canonical" href="https://ajdigitalservices.co.uk/domains">
   <link rel="icon" href="assets/aj.svg" type="image/svg+xml">
   <link rel="preload" href="assets/dm-sans.woff2" as="font" type="font/woff2" crossorigin>
-  <link rel="stylesheet" href="styles.css">
-  <link rel="stylesheet" href="domains.css">
-  <script src="site.js" defer></script>
-  <script src="domains.js" defer></script>
+  <link rel="stylesheet" href="styles.css?v=fife-1">
+  <link rel="stylesheet" href="domains.css?v=fife-1">
+  <script src="site.js?v=fife-1" defer></script>
+  <script src="domains.js?v=fife-1" defer></script>
 </head>
 <body id="top">
   <svg class="symbols" aria-hidden="true">
@@ -21,15 +22,15 @@
   <a class="skip" href="#domain">Skip to domain search</a>
   <header>
     <div class="wrap bar">
-      <a class="brand" href="index.html"><img src="assets/aj.svg" width="56" height="38" alt="AJ">Digital Services</a>
+      <a class="brand" href="/"><img src="assets/aj.svg" width="56" height="38" alt="AJ">Digital Services</a>
       <nav id="navigation" aria-label="Main">
-        <a href="index.html#services">Services</a>
-        <a href="domains.html" aria-current="page">Domains</a>
-        <a href="spyder-web.html">Spyder Web</a>
-        <a href="index.html#about">About me</a>
+        <a href="/#services">Services</a>
+        <a href="/domains" aria-current="page">Domains</a>
+        <a href="/business-email">Business email</a>
+        <a href="/free-tech-help">Free guides</a>
         <a href="#faqs">FAQs</a>
       </nav>
-      <a class="btn dark" href="index.html#contact">Get in touch <svg aria-hidden="true"><use href="#out"/></svg></a>
+      <a class="btn dark" href="/#contact">Get in touch <svg aria-hidden="true"><use href="#out"/></svg></a>
       <button class="menu" aria-controls="navigation" aria-expanded="false" aria-label="Toggle navigation">
         <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M2 7h20M2 17h20"/></svg>
       </button>
@@ -39,7 +40,7 @@
     <section class="wrap hero" aria-labelledby="intro">
       <div>
         <h1 id="intro">Find your<br><span>domain name.</span></h1>
-        <p class="lead">Enter a name to check both .co.uk and .com for your website or business email.</p>
+        <p class="lead"><span class="wide-only">Check .co.uk and .com together in one search.</span><span class="phone-only">Type a name to check both endings.</span></p>
         <form id="search" role="search">
           <div class="search-box">
             <input id="domain" type="search" aria-label="Domain name" aria-describedby="feedback" placeholder="e.g. fifeflowers" spellcheck="false" autocapitalize="none" autocomplete="off" maxlength="90" required>
@@ -52,7 +53,7 @@
           <span><b>.com</b> <span id="com-rate"></span> / year</span>
         </div>
       </div>
-      <div class="art"><img src="assets/domain-globe.png" width="1254" height="1254" alt="" fetchpriority="high"></div>
+      <div class="art"><img src="assets/domain-globe-560.webp" srcset="assets/domain-globe-560.webp 560w, assets/domain-globe-1040.webp 1040w" sizes="(max-width:740px) 28vw, (max-width:1300px) 34vw, 445px" width="1254" height="1254" alt="" fetchpriority="high"></div>
     </section>
     <section class="wrap section" id="results" hidden aria-labelledby="results-title">
       <h2 id="results-title" tabindex="-1">Search results</h2>
@@ -60,19 +61,21 @@
       <div id="matches"></div>
       <template id="match">
         <article class="result">
+          <span class="result-icon" aria-hidden="true"><svg><use href="#search-icon"/></svg></span>
           <div><h3></h3><p class="state"></p></div>
           <strong></strong>
           <button class="btn blue" type="button">Request registration</button>
         </article>
       </template>
       <a class="text-link" href="#domain">Try another name</a>
+      <p class="tip wide-only"><b>Need a different name?</b> Try adding your town or a word that describes what you do.</p>
     </section>
     <section class="wrap section" id="process">
       <h2>How it works<svg class="rays" viewBox="0 0 39 38" aria-hidden="true"><path d="m5 17 5-14m6 20L31 9m-9 24 14-3"/></svg></h2>
       <ol class="grid steps">
-        <li><h3>Choose a name</h3><p>Search both endings, then pick the one that fits. A short name is easier to spell over the phone.</p></li>
-        <li><h3>Send your request</h3><p>Send me your choice by email or WhatsApp. I’ll confirm availability, the first year’s cost and the renewal price before you pay.</p></li>
-        <li><h3>Get connected</h3><p>Once you’ve approved the details and paid, I’ll register the domain in your name and send confirmation.</p></li>
+        <li><h3><span class="wide-only">Choose a name</span><span class="phone-only">Choose your name</span></h3><p><span class="wide-only">Search both endings, then pick the one that fits. A short name is easier to spell over the phone.</span><span class="phone-only">Check .co.uk and .com together.</span></p></li>
+        <li><h3><span class="wide-only">Send your request</span><span class="phone-only">Ask me to confirm</span></h3><p><span class="wide-only">Send me your choice by email or WhatsApp. I’ll confirm availability, the first year’s cost and the renewal price before you pay.</span><span class="phone-only">I’ll check availability, the first year’s cost and the renewal price.</span></p></li>
+        <li><h3><span class="wide-only">Get connected</span><span class="phone-only">Register in your name</span></h3><p><span class="wide-only">Once you’ve approved the details and paid, I’ll register the domain in your name and send confirmation.</span><span class="phone-only">Once you approve and pay, I’ll register it and send confirmation.</span></p></li>
       </ol>
     </section>
     <section class="wrap section split" id="faqs">
@@ -92,42 +95,47 @@
         </details>
         <details>
           <summary>Does the price include a website or email?</summary>
-          <p>The price covers the domain alone. You can <a href="spyder-web.html">design a website with Spyder Web</a> or <a href="spyder-web.html?service=email">request business email setup</a> separately.</p>
+          <p>The price covers the domain alone. You can <a href="/spyder-web">design a website with Spyder Web</a> or <a href="/spyder-web?service=email">request business email setup</a> separately.</p>
         </details>
         <details>
           <summary>Can I use a domain I already own?</summary>
-          <p>Yes. <a href="index.html#contact">Tell me what you’d like to connect</a> and who you registered with. Please keep your password private.</p>
+          <p>Yes. <a href="/#contact">Tell me what you’d like to connect</a> and who you registered with. Please keep your password private.</p>
         </details>
       </div>
     </section>
   </main>
   <footer class="wrap">
-    <a class="brand" href="index.html"><img src="assets/aj.svg" width="56" height="38" alt="AJ">Digital Services</a>
+    <a class="brand" href="/"><img src="assets/aj.svg" width="56" height="38" alt="AJ">Digital Services</a>
     <a class="text-link" href="#domain">Search again <svg aria-hidden="true"><use href="#search-icon"/></svg></a>
   </footer>
   <dialog aria-labelledby="choice">
     <button class="close" aria-label="Close request"><svg aria-hidden="true"><use href="#plus"/></svg></button>
-    <p class="location">Registration request</p>
+    <p class="location"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="10"/><ellipse cx="12" cy="12" rx="4" ry="10"/><path d="M2 12h20"/></svg>Domain request</p>
     <h2 id="choice"></h2>
-    <p id="estimate"></p>
+    <div id="estimate" hidden>
+      <span>First year<strong id="first-rate"></strong></span>
+      <span>Current renewal<strong id="renewal-rate"></strong></span>
+    </div>
+    <p id="price-note"></p>
     <form id="registration">
       <label for="customer">Your name</label>
       <input id="customer" autocomplete="name" maxlength="80" required pattern=".*\S.*">
-      <label for="extra">Would you like help with anything else?</label>
+      <label for="extra"><span class="wide-only">Anything else you need?</span><span class="phone-only">Any extras?</span></label>
       <select id="extra">
         <option value="">Just the domain</option>
         <option>Business email</option>
         <option>A website</option>
         <option>A website and email</option>
       </select>
-      <p>Review your request in WhatsApp or email it to <a id="email" href="mailto:mail@adamj.link">mail@adamj.link</a>. Sending a request won’t reserve the name or charge you.</p>
+      <p>Review your draft before sending. This won’t reserve the name or charge you.</p>
+      <a id="email" hidden href="mailto:mail@adamj.link">mail@adamj.link</a>
       <div class="actions">
-        <button class="btn blue">Open email app <svg aria-hidden="true"><use href="#out"/></svg></button>
+        <button class="btn dark"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="2" y="4" width="20" height="16" rx="3"/><path d="m3 6 9 7 9-7"/></svg>Open email</button>
         <button class="btn whatsapp-draft" type="submit" value="whatsapp"><svg class="wa-mark" aria-hidden="true"><use href="#wa-mark"/></svg>Open WhatsApp</button>
         <button class="copy" type="button">Copy message</button>
       </div>
       <p id="status" role="status"></p>
-      <a class="text-link" id="plan" href="spyder-web.html">Plan a website with this domain <svg aria-hidden="true"><use href="#out"/></svg></a>
+      <a class="text-link" id="plan" href="/spyder-web">Plan a website with this name <svg aria-hidden="true"><use href="#out"/></svg></a>
     </form>
   </dialog>
 </body>

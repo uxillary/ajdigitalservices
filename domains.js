@@ -3,6 +3,21 @@ const field = document.querySelector('#domain');
 const feedback = document.querySelector('#feedback');
 const results = document.querySelector('#results');
 const matches = document.querySelector('#matches');
+const desktop = matchMedia('(min-width: 921px)');
+const hero = document.querySelector('.hero');
+const resultsTitle = document.querySelector('#results-title');
+const tip = document.querySelector('#results .tip');
+function positionSearch() {
+  if (desktop.matches && matches.childElementCount) {
+    if (!results.contains(search)) resultsTitle.after(search);
+    hero.hidden = true;
+  } else {
+    hero.hidden = false;
+    if (results.contains(search)) document.querySelector('.rates').before(search);
+    results.hidden = !matches.childElementCount;
+  }
+}
+desktop.addEventListener('change', positionSearch);
 const requestDialog = document.querySelector('dialog');
 const choice = document.querySelector('#choice');
 const estimate = document.querySelector('#estimate');
@@ -10,7 +25,7 @@ const extra = document.querySelector('#extra');
 const plan = document.querySelector('#plan');
 function updatePlanLink() {
   const email = extra.value.toLowerCase().includes('email');
-  plan.href = 'spyder-web.html#domain=' + encodeURIComponent(choice.textContent)
+  plan.href = '/spyder-web#domain=' + encodeURIComponent(choice.textContent)
     + (email ? '&email=yes' : '') + (choice.dataset.price === 'review' ? '&price=review' : '');
 }
 extra.addEventListener('change', updatePlanLink);
@@ -20,7 +35,7 @@ const messages = {
   taken: 'Already in use',
   available: 'Available at last check',
   review: 'Special pricing or checks required',
-  provisional: 'No DNS records found · availability unconfirmed',
+  provisional: 'No DNS records found. Availability still needs checking.',
   unknown: 'Check unavailable · I can check this manually'
 };
 
@@ -61,18 +76,29 @@ function showMatch(domain, status) {
   row.querySelector('.state').textContent = messages[state];
   const button = row.querySelector('button');
   if (state === 'taken') {
-    button.remove();
+    row.querySelector('.result-icon').innerHTML = '<svg viewBox="0 0 24 24"><rect x="4" y="10" width="16" height="12" rx="3"/><path d="M8 10V7a4 4 0 0 1 8 0v3m-4 5v2"/></svg>';
+    row.querySelector('strong').remove();
+    button.className = 'btn outline wide-only';
+    button.textContent = 'Try another name';
+    button.addEventListener('click', () => {
+      field.focus();
+      field.select();
+    });
   } else {
     const special = state === 'review';
     row.querySelector('strong').textContent = special ? 'Price on request' : rate + ' / year';
-    if (state === 'unknown' || special) button.textContent = 'Request a check';
+    if (state !== 'available') button.textContent = 'Ask Adam to check';
     button.setAttribute('aria-label', button.textContent + ' for ' + domain);
     button.addEventListener('click', () => {
       choice.textContent = domain;
       choice.dataset.price = state;
       updatePlanLink();
-      estimate.textContent = special ? 'I’ll confirm the price and any extra requirements before you decide.'
-        : 'One year at ' + rate + ' for standard names. Current renewal price ' + rate + ' per year.';
+      estimate.hidden = special;
+      document.querySelector('#first-rate').textContent = rate;
+      document.querySelector('#renewal-rate').textContent = rate + ' / yr';
+      document.querySelector('#price-note').textContent = special
+        ? 'I’ll confirm the price and any extra requirements before you decide.'
+        : 'Standard rates. I’ll confirm availability and price before you pay.';
       document.querySelector('#status').textContent = '';
       requestDialog.showModal();
     });
@@ -83,7 +109,11 @@ function showMatch(domain, status) {
 let pending;
 function resetSearch() {
   pending?.abort();
-  results.hidden = true;
+  // While editing on desktop, keep the form in place and clear stale results.
+  results.hidden = !results.contains(search);
+  matches.replaceChildren();
+  tip.hidden = true;
+  document.querySelector('#explanation').textContent = '';
   field.removeAttribute('aria-invalid');
   feedback.textContent = '';
   feedback.className = '';
@@ -114,20 +144,24 @@ search.addEventListener('submit', async event => {
   matches.replaceChildren();
   for (const name of domains) showMatch(name, data.states?.[name]);
   const taken = domains.every(name => data.states?.[name] === 'taken');
+  tip.hidden = taken || !domains.some(name => data.states?.[name] === 'taken');
   document.querySelector('#explanation').textContent = taken
     ? 'Both names look taken. Try adding your town or a word describing what you do.'
     : data.source === 'registrar'
       ? 'Registration is first come, first served. I’ll check again before you pay.'
       : 'This is a preliminary DNS check. A name without records may still be registered. I’ll confirm availability and pricing before you pay.';
   results.hidden = false;
-  document.querySelector('#results-title').focus({ preventScroll: true });
-  results.scrollIntoView({ block: 'start' });
+  positionSearch();
+  resultsTitle.focus({ preventScroll: true });
+  if (desktop.matches) window.scrollTo(0, 0);
+  else results.scrollIntoView({ block: 'start' });
 });
 
 requestDialog.querySelector('.close').addEventListener('click', () => requestDialog.close());
 setupDraft(document.querySelector('#registration'), () => 'Domain request – ' + choice.textContent, () => [
   'Hi Adam,', '',
-  'I’d like to register ' + choice.textContent + ' for one year.',
+  choice.dataset.price === 'available' ? 'I’d like to register ' + choice.textContent + ' for one year.'
+    : 'Could you check ' + choice.textContent + ' for a one-year registration?',
   'Please confirm availability, the registration price and the renewal price.',
   ...(extra.value ? ['Please also quote for ' + extra.value.toLowerCase() + '.'] : []),
   '', 'Thanks,', document.querySelector('#customer').value.trim()

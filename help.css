@@ -1,0 +1,188 @@
+[hidden] { display:none !important }
+main.wrap { padding-block:0 44px }
+@media (min-width:1101px) and (max-width:1180px) {
+  .wrap.bar nav { margin-right:0; gap:20px }
+}
+.lilac { background:#eee9ff }
+.object { width:100px; height:88px; stroke:none; filter:drop-shadow(0 6px 5px #1a275f27) }
+.welcome { display:grid; grid-template-columns:56% 44%; align-items:center; padding:46px 0 38px }
+.welcome h1 { font-size:clamp(48px,6.6vw,94px); letter-spacing:-.072em; line-height:1.05 }
+.welcome h1 span { position:relative; white-space:nowrap }
+.welcome h1 span::after { content:''; position:absolute; right:0; width:47%; bottom:-.06em; height:.08em; border-top:.07em solid #ffc32d; border-radius:50%; transform:rotate(-2deg); z-index:-1 }
+.welcome p { margin:22px 0; max-width:470px; font-size:clamp(18px,1.6vw,22px); letter-spacing:-.023em; line-height:1.45 }
+.find { position:relative; max-width:min(90%,530px) }
+.find svg { position:absolute; top:50%; transform:translateY(-50%); left:22px; width:24px; height:24px; color:var(--blue) }
+.find input { padding:17px 20px 17px 60px; font-size:18px; border-radius:40px; border-color:#bdcbe4; box-shadow:0 5px 16px #254a8a0d; margin:0 }
+.find input::placeholder { color:#546079 }
+.shelf { position:relative; width:100%; max-width:450px; aspect-ratio:1.56; justify-self:center; isolation:isolate }
+.shelf::before { content:""; position:absolute; inset:12% 4% 5%; border-radius:60% 45% 40% 45%; transform:rotate(-6deg); background:linear-gradient(135deg,#e9f6ff,#cfdeff); z-index:-1 }
+.shelf::after { content:""; position:absolute; width:93%; height:7%; bottom:3%; left:3%; background:#27305930; filter:blur(8px); border-radius:50%; z-index:-1 }
+.shelf img { width:61%; height:auto; position:absolute; bottom:7%; left:25%; transform:rotate(3deg) }
+.books { position:absolute; left:5%; width:25%; height:55%; display:flex; gap:2%; align-items:end; bottom:7% }
+.books i { display:block; height:91%; width:28%; border-radius:18% 18% 12% 12% / 4%; background:linear-gradient(90deg,#1550c5,#61a9ff 25%,#2265fa 53%,#1139aa); box-shadow:inset 0 -4px 2px #1624503b; position:relative }
+.books i:nth-child(2) { height:77%; background:linear-gradient(90deg,#ff7d0d,#ffd554 25%,#ffb423 70%,#ff8a17) }
+.books i:last-child { height:99%; background:linear-gradient(90deg,#148068,#51ddb1 30%,#1db488 60%,#0d735c); transform-origin:bottom; transform:rotate(12deg) }
+.books i::after,.books i::before { content:""; position:absolute; top:12%; width:100%; height:4%; background:#fff9 }
+.books i::after { top:auto; bottom:10%; box-shadow:0 -9px #fff8 }
+.shelf .lens { position:absolute; width:24%; height:auto; bottom:4%; right:-2%; transform:rotate(9deg); filter:drop-shadow(0 7px 5px #1023592e) }
+.tools,.filters,.trail,.utilities,.controls { display:flex; flex-wrap:wrap; align-items:center; gap:10px }
+.tools,.trail { justify-content:space-between }
+.tools { padding:20px 0; border-top:1px solid var(--line) }
+.filters button,.controls button,.utilities button { border-radius:28px; padding:10px 20px; border:1px solid #c6ccdb; background:white; font-weight:650; min-height:46px; letter-spacing:-.02em }
+.filters button:hover,.controls button:hover,.utilities button:hover { border-color:var(--blue) }
+.filters button[aria-pressed=true],.controls button[aria-pressed=true] { background:var(--blue); border-color:var(--blue); color:white }
+#count { color:var(--body); font-weight:600 }
+.catalogue { display:grid; grid-template-columns:repeat(3,minmax(0,1fr)); gap:18px }
+.guide-card { display:grid; grid-template-columns:auto 1fr; align-items:center; gap:18px; padding:28px 22px; border-radius:24px; position:relative; min-height:158px }
+.guide-card .object { width:clamp(64px,6vw,90px); height:auto; aspect-ratio:120/104 }
+.guide-card h2 { font-size:clamp(21px,1.73vw,25px); line-height:1.12; letter-spacing:-.045em; margin-right:15px; text-wrap:balance }
+.guide-card p { font-size:17px; margin:7px 0 0; line-height:1.35; letter-spacing:-.015em; text-wrap:pretty }
+.guide-card > span { display:grid; place-items:center; position:absolute; top:12px; right:12px; width:29px; height:29px; font-size:21px; line-height:1; background:#fffd; border-radius:50% }
+.guide-card:is(:hover,:focus-visible) > span { color:white; background:var(--ink) }
+.guide-card:is(:hover,:focus-visible) h2 { text-decoration:underline; text-underline-offset:4px }
+#empty { text-align:center; padding:30px }
+#empty p { margin:18px 0 }
+#empty button { margin:auto }
+.ask { background:linear-gradient(110deg,#101831,#193877); color:white; padding:36px 4%; margin-top:42px; border-radius:24px; display:flex; gap:24px; justify-content:space-between; align-items:center }
+.ask h2,#empty h2 { font-size:clamp(30px,3vw,38px) }
+.ask p { color:#eef4ff; font-size:17px; margin-top:10px }
+.ask .btn { background:white; color:var(--ink); flex:none }
+.ask .btn:hover { background:#dcecff }
+
+/* Individual guides */
+.trail { padding:26px 0; margin-bottom:14px }
+.trail a { display:flex; align-items:center; color:#143fcd; font-weight:700; min-height:44px; font-size:17px }
+.trail a:hover { text-decoration:underline }
+#share-status { color:#165242; font-weight:600; text-align:right; overflow-wrap:anywhere }
+#share-status:not(:empty) { margin:-12px 0 20px }
+.lesson,.after { display:grid; grid-template-columns:50% 45%; column-gap:5%; align-items:start }
+.heading h1 { font-size:clamp(40px,4.25vw,63px); line-height:1.04; letter-spacing:-.062em; text-wrap:balance }
+.heading p:first-child,.also { color:#1741d2; font-size:17px; font-weight:700; letter-spacing:-.02em; margin-bottom:12px }
+.summary { margin:20px 0 26px; font-size:clamp(18px,1.5vw,21px); line-height:1.5; text-wrap:pretty }
+.board { grid-area:1 / 2 / 3; text-align:center; margin:0; border-radius:30px; padding:clamp(24px,3vw,44px); width:100% }
+.board figcaption { font-size:clamp(23px,2vw,30px); font-weight:760; letter-spacing:-.045em; line-height:1.12; margin-bottom:24px }
+.board p { font-size:17px; color:#2d3b58; line-height:1.5; text-wrap:pretty; margin:14px auto 0 }
+.board .house { margin:0 auto }
+.controls { justify-content:center; margin-top:22px; gap:8px }
+.controls button { padding-inline:17px; border-color:#fff }
+.scene { min-height:205px; display:grid; place-items:center }
+.scene > div,#sample { background:#fff; box-shadow:0 12px 25px #21408918; border-radius:18px; padding:24px; width:100%; max-width:370px; font-size:21px; line-height:1.35; letter-spacing:-.03em }
+.scene .object { display:block; margin:0 auto 14px; width:115px; height:100px }
+.scene .browser { padding:0; overflow:hidden; border:4px solid #263565 }
+.tabs { background:#263565; color:white; display:flex; padding:8px 6px 0; font-size:16px; gap:4px }
+.tabs b { flex:1; padding:8px 4px; background:#405584; border-radius:10px 10px 0 0; max-width:100px }
+.tabs b:first-child { background:white; color:var(--ink) }
+.inbox { padding:18px 4px }
+.pdf { display:grid; place-items:center; margin:0 auto 14px; width:82px; height:100px; color:white; background:linear-gradient(140deg,#ff7661,#c8251e); font-weight:750; clip-path:polygon(0 0,70% 0,100% 23%,100% 100%,0 100%); border-radius:8px }
+.call svg:not(.object) { width:42px; height:42px; vertical-align:middle; margin-right:6px }
+.scene .note-card { text-align:left; background:#fffdf1; transform:rotate(-2deg); padding:20px; font-size:19px }
+.note-card b { display:block; border-bottom:2px solid #ffcb4f; padding:0 0 10px }
+.note-card ol { padding-left:24px }
+.note-card li { margin-top:10px }
+.note-card li::marker { color:#1741d2; font-weight:750 }
+.estimate strong { color:var(--blue); font-size:37px; letter-spacing:-.05em }
+.estimate div { display:flex; justify-content:center; padding:8px 0 22px 24px }
+.estimate i { display:block; width:65px; height:83px; border-radius:10px; transform:rotate(-6deg); background:linear-gradient(white 15%,#6497fc 15% 46%,white 46% 55%,#a6b8d2 55% 61%,white 61% 70%,#a6b8d2 70% 76%,white 76%); border:6px solid white; box-shadow:0 3px 14px #202f6338; margin-left:-24px }
+.from span { display:block; font-size:16px; margin-bottom:8px; letter-spacing:0 }
+.from b,.address b { font-size:clamp(17px,1.5vw,21px); overflow-wrap:anywhere }
+.address span,.from b { color:#1545cb }
+#sample { display:grid; place-items:center; min-height:180px; margin:auto; text-align:left; font-size:22px }
+.reading label { margin:22px 0 0; font-size:17px }
+.reading input { padding:0; height:38px; margin:6px 0 0; background:none; accent-color:var(--blue); cursor:pointer }
+.instructions { margin:0; padding:0; list-style:none; counter-reset:step }
+.instructions li { position:relative; padding:18px 0 18px 58px; counter-increment:step; border-top:1px solid #dfe2e9 }
+.instructions li::before { content:counter(step); display:grid; place-items:center; position:absolute; left:0; top:16px; width:40px; height:40px; border-radius:50%; background:#e5edff; font-size:19px; color:#153fd1; font-weight:740 }
+ul.instructions li::before { content:'Aa'; font-size:16px }
+.instructions h2 { font-size:clamp(22px,1.8vw,26px); line-height:1.2; letter-spacing:-.04em; margin-bottom:7px }
+.instructions p,.tip { font-size:18px; line-height:1.52; letter-spacing:-.01em }
+.instructions p,#sample { overflow-wrap:anywhere }
+.after { margin-top:16px; padding-top:26px; border-top:1px solid var(--line) }
+.tip { border-left:4px solid #ffc23b; padding-left:16px; color:var(--ink) }
+.sources,.after .text-link { margin-top:20px }
+.sources a,.after .text-link { color:#163fca; text-decoration:underline; text-underline-offset:4px }
+.print-address { display:none }
+@media (max-width:1190px) {
+  .guide-card { padding:22px 16px; gap:12px }
+  .guide-card > span { width:24px; height:24px; font-size:18px; top:8px; right:8px }
+  .catalogue { gap:14px }
+  .board { padding:24px 18px }
+  .controls button { padding-inline:13px }
+}
+@media (max-width:980px) {
+  .catalogue { grid-template-columns:repeat(2,minmax(0,1fr)) }
+  .guide-card { min-height:132px }
+  .guide-card .object { width:74px }
+  .lesson,.after { grid-template-columns:51% 46%; column-gap:3% }
+  .board { padding:22px 14px }
+  .welcome { grid-template-columns:60% 40% }
+  .filters button { padding-inline:14px }
+  .controls button { padding:9px 10px }
+  .scene>div { padding:18px 12px }
+}
+@media (max-width:740px) {
+  .welcome { display:block; position:relative; padding:30px 0 22px }
+  .welcome h1 { font-size:min(8.8vw,54px) }
+  .welcome p { font-size:17px; width:68%; margin:16px 0 20px }
+  .shelf { position:absolute; width:34%; right:-2%; top:50px; pointer-events:none }
+  .find { max-width:none }
+  .find input { padding:14px 12px 14px 50px; font-size:16px }
+  .find svg { left:16px }
+  .tools { border:none; padding:0 0 14px; gap:8px }
+  .filters { display:grid; grid-template-columns:1fr 1fr; width:100%; gap:8px }
+  .filters button { padding:8px 5px; min-height:44px; font-size:16px }
+  #count { font-size:15px; margin-top:4px }
+  .catalogue { grid-template-columns:100%; gap:12px }
+  .guide-card { min-height:104px; padding:16px 32px 16px 14px; border-radius:19px; gap:14px }
+  .guide-card .object { width:64px }
+  .guide-card h2 { margin-right:0; font-size:21px }
+  .guide-card p { font-size:16px; margin-top:4px }
+  .guide-card > span { top:calc(50% - 12px); right:9px }
+  .ask { display:block; padding:24px; margin-top:30px }
+  .ask .btn { margin-top:20px; font-size:16px }
+  .trail { padding:14px 0; margin-bottom:6px }
+  .trail a { font-size:16px }
+  .utilities { gap:5px }
+  .utilities button { font-size:15px; min-height:44px; padding:8px 10px }
+  .lesson,.after { display:flex; flex-direction:column; gap:22px; align-items:stretch }
+  .heading h1 { font-size:min(10vw,48px); line-height:1.06 }
+  .heading p:first-child { font-size:16px; margin-bottom:10px }
+  .summary { font-size:17px; margin:12px 0 0 }
+  .board { border-radius:22px; padding:20px 14px }
+  .board figcaption { font-size:23px; margin-bottom:16px }
+  .board p { font-size:16px; line-height:1.4 }
+  .scene { min-height:140px }
+  .scene .object { width:88px; height:76px; margin-bottom:8px }
+  .scene .pdf { width:60px; height:76px; margin-bottom:8px }
+  .controls { margin-top:16px; gap:7px }
+  .controls button { font-size:16px }
+  .instructions li { padding-left:45px }
+  .instructions li::before { width:34px; height:34px; font-size:17px }
+  .instructions p,.tip { font-size:17px }
+  .after { margin-top:6px }
+}
+@media(max-width:370px) {
+  .trail { gap:5px; justify-content:center }
+  .trail a { width:100% }
+  .guide-card .object { width:50px }
+  .guide-card { padding-left:10px; gap:9px }
+}
+@media print {
+  :root { background:white }
+  body header,footer,.skip,.trail,.ask,.after>div+div,.whatsapp,.controls,.switch,.reading label,#share-status { display:none !important }
+  main.wrap { width:100%; padding:0 }
+  .lesson,.after { display:block }
+  .board { width:100%; padding:10px; break-inside:avoid; background:white }
+  .board figcaption,.instructions h2 { font-size:14pt; margin:4px 0 }
+  .scene { min-height:0 }
+  .scene>div,.scene .browser,#sample { padding:8px; box-shadow:none; border:1px solid #ddd; min-height:0 }
+  .board .house { width:210px }
+  .scene .object,.scene .pdf { width:56px; height:50px }
+  .tabs b,.scene .pdf { color:var(--ink); background:white }
+  .scene .note-card { transform:none }
+  .instructions li { padding:8px 0 8px 48px; break-inside:avoid }
+  .instructions li::before { top:6px; width:30px; height:30px }
+  .instructions p,.summary,.tip,.sources,.board p { font-size:12pt; margin-block:4px }
+  .heading h1 { font-size:23pt }
+  .after { margin-top:6px; padding-top:6px }
+  .print-address { display:block; margin-top:16px; font-size:11pt }
+}

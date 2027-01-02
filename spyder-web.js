@@ -1,35 +1,8 @@
 const $ = selector => document.querySelector(selector);
 const all = selector => [...document.querySelectorAll(selector)];
+const phone = matchMedia('(max-width: 740px)');
+const desktopBuilder = matchMedia('(min-width: 921px)');
 const icon = id => '<svg aria-hidden="true"><use href="#' + id + '"/></svg>';
-const themes = [
-  {name:'Modern', title:'Beyond the<br>ordinary.', example:0, layout:0, font:0, corner:0, palette:0, menu:0, button:0, surface:0, photo:0, strip:0},
-  {name:'Minimal', title:'Forma', example:1, layout:1, font:3, corner:2, palette:4, menu:0, button:2, surface:0, photo:0, strip:2},
-  {name:'Bold', title:'APEX', example:2, layout:0, font:2, corner:1, palette:2, menu:2, button:0, surface:2, photo:0, strip:1},
-  {name:'Elegant', title:'Rowan<br>&amp; Fell', example:3, layout:2, font:1, corner:0, palette:1, menu:0, button:1, surface:1, photo:0, strip:0},
-  {name:'Editorial', title:'Forma<br><i>Studio</i>', example:1, layout:3, font:4, corner:2, palette:4, menu:2, button:2, surface:0, photo:1, strip:2},
-  {name:'Playful', title:'Let’s<br>go!', example:0, layout:5, font:5, corner:0, palette:5, menu:1, button:0, surface:1, photo:0, strip:1},
-  {name:'Botanical', title:'Rowan<br>&amp; Fell', example:3, layout:4, font:1, corner:0, palette:1, menu:0, button:0, surface:1, photo:2, strip:2},
-  {name:'Luxury', title:'A P E X', example:2, layout:2, font:4, corner:2, palette:6, menu:2, button:0, surface:2, photo:1, strip:0}
-];
-const fonts = ['Sans serif', 'Serif', 'Heavy', 'Light', 'Italic serif', 'Chunky'];
-const wordmarks = ['Clean','Classic','Signature','Wide','Punchy','Mono'];
-const layouts = ['Full image', 'Split', 'Centred', 'Image left', 'Arch', 'Spotlight'];
-const corners = ['Pill', 'Soft', 'Square'];
-const menus = ['Classic','Floating','Compact'];
-const buttons = ['Solid','Outline','Underline'];
-const surfaces = ['Light','Tinted','Dark'];
-const photos = ['Natural','Mono','Warm'];
-const strips = ['Icons','Cards','Numbered'];
-const colours = [
-  ['Ocean blue', '#214ffe', '#101b42', '#b9d8ff'],
-  ['Forest', '#23755f', '#123c39', '#b6dcc8'],
-  ['Sunset', '#ef5827', '#612719', '#ffd2a4'],
-  ['Lavender', '#8344db', '#351c62', '#ddc5fe'],
-  ['Monochrome', '#24262c', '#323338', '#d4d6db'],
-  ['Cherry', '#c82457', '#3b1533', '#ffc8bc'],
-  ['Champagne', '#e5bf7f', '#211e1a', '#f7ead3'],
-  ['Lagoon', '#078283', '#06313d', '#98e7e4']
-];
 const samples = [
   {name:'Outdoor adventures', photo:'ridge', brand:'Northline', title:'Beyond the|ordinary.', text:'Small-group adventures in the world’s most spectacular landscapes.', action:'Explore trips', links:['Trips','Our story','Journal'], highlights:['Guided trips','Local experts','Unique routes']},
   {name:'Architecture studio', photo:'forma', brand:'Forma', title:'Spaces that|inspire.', text:'Contemporary architecture rooted in the Scottish landscape.', action:'View projects', links:['Projects','Studio','Process'], highlights:['Architecture','Interiors','Site visits']},
@@ -42,40 +15,17 @@ const samples = [
   {name:'Business consulting', photo:'office', brand:'Clarity & Co', title:'Plan your|next move.', text:'Practical advice for independent businesses across Scotland.', action:'Arrange a call', links:['Expertise','Our team','Insights'], highlights:['Strategy','Planning','Advice']}
 ];
 // Each profile ranks existing designs and features. No paid option is added on selection.
-const profiles = [
-  {type:'Outdoors & travel', mark:'peaks', position:74, looks:[0,5,2,4], font:0, goal:'Direct visitors to a booking link', picks:['Booking link','Gallery','FAQs','Map'], tip:'Show the trips on offer and link directly to your booking service.', services:'Trips'},
-  {type:'Architecture', mark:'building', position:67, looks:[1,4,7,0], font:3, goal:'Show my work', picks:['Gallery','Enquiry form','FAQs'], tip:'Let clients browse completed projects and ask about their own build.', services:'Design services'},
-  {type:'Automotive', mark:'speed', position:62, looks:[2,7,0,1], font:4, goal:'Get enquiries', picks:['Prices','Gallery','Enquiry form','Map'], tip:'Show service packages and before-and-after photos so drivers can compare options.'},
-  {type:'Gardens & plants', mark:'leaf', position:50, looks:[6,3,4,1], font:1, goal:'Show my work', picks:['Gallery','Enquiry form','FAQs'], tip:'Show garden transformations and make it easy to ask for a consultation.'},
-  {type:'Trades & repairs', mark:'trade', position:74, looks:[0,2,1,4], font:0, goal:'Get enquiries', picks:['Enquiry form','Gallery','FAQs'], tip:'Let customers request a quote and see the quality of your previous work.'},
-  {type:'Food & drink', mark:'cafe', position:73, looks:[3,5,6,4], font:1, goal:'Share information', picks:['Prices','Map','Booking link','Gallery'], tip:'Help customers check your menu, find you and reserve a table.', services:'Food & drink', prices:'Menu & prices'},
-  {type:'Hair & beauty', mark:'beauty', position:76, looks:[7,3,6,1], font:2, goal:'Direct visitors to a booking link', picks:['Booking link','Prices','Gallery','Map'], tip:'Show treatment prices and give clients a direct link to your appointment calendar.', services:'Treatments'},
-  {type:'Fitness & coaching', mark:'fitness', position:75, looks:[2,0,5,1], font:4, goal:'Direct visitors to a booking link', picks:['Booking link','FAQs','Prices','Map'], tip:'Help new clients book a session and know what to expect on their first visit.', services:'Classes', prices:'Plans & prices'},
-  {type:'Professional services', mark:'office', position:76, looks:[1,0,4,3], font:0, goal:'Get enquiries', picks:['Enquiry form','FAQs','Prices'], tip:'Explain how you work and give prospective clients a way to arrange a call.'}
-];
 const profile = ()=>profiles[state.industry];
-function featureName(label) {
-  if (label==='Services') return profile()?.services || label;
-  if (label==='Prices') return profile()?.prices || label;
-  return label;
-}
+const featureName = label=>sectionName(label,state.industry);
 const BUSINESS=0, STYLE=1, LAYOUT=2, FEATURES=3, DETAILS=4, REVIEW=5;
 const steps = [
   ['Business','Your business',''],
   ['Style','Choose your style',''],
   ['Layout','Shape your layout',''],
-  ['Features','Choose your features','Pick as many as you need. You can add anything else in the next step.'],
+  ['Features','Build your page','Pick as many as you need. You can add anything else in the next step.'],
   ['Details','Tell us about you','Add what you know. You can leave the rest for Adam to help with.'],
   ['Review','Your project brief','Check your choices before requesting a free quote.']
 ];
-const features = ['Services','About us','Gallery','Prices','FAQs','Enquiry form','Map','Booking link'];
-const extras = ['Domain registration','Connect an existing domain','Hosting & launch','Email forwarding','Business mailbox & DNS','Landing page UX review'];
-// AJ guide prices in GBP. Standard domain renewals are shared with the domain search in site.js.
-const prices = {
-  pages: [99, 169, 249, 299], // One, 2–3, 4–5, then 6+ by quotation
-  sections: { Gallery: 25, Prices: 15, FAQs: 10, Map: 10 },
-  connection: 15, launch: 30, forwarding: 19, mailbox: 39, review: 39
-};
 const fields = all('#details input, #details select, #details textarea, #size, #custom-type, #tagline, #cta-text');
 const defaults = {step:BUSINESS, industry:null, wordmark:0, symbol:true, tint:40, theme:0, layout:0, font:0, corner:0, palette:0, example:0, locked:false,
   menu:0, button:0, surface:0, photo:0, strip:0, blocks:['Services','About us','Enquiry form'], extras:[], ready:[]};
@@ -144,28 +94,28 @@ function showLooks() {
     const rank = order.indexOf(index);
     button.hidden = Math.floor(rank/4)!==lookPage;
     button.style.order = rank;
-    const title = button.querySelector('b');
-    if (state.locked || media.photos.length) title.textContent = ($('#business').value.trim() || samples[state.example].brand).split(' ')[0].slice(0,8);
-    else title.innerHTML = themes[index].title;
   });
-  $('#themes').classList.toggle('matched',state.locked || !!media.photos.length);
   $('#look-count').textContent = profile() && !lookPage ? 'Picked for '+profile().type.toLowerCase() : (lookPage?'5–8':'1–4')+' of 8 styles · All included';
   $('#more-looks span').textContent = lookPage?(profile()?'Suggested':'First four'):'More styles';
   $('#more-looks svg').classList.toggle('reverse',Boolean(lookPage));
 }
-$('#more-looks').onclick = ()=>{ lookPage = 1-lookPage; showLooks(); };
+$('#more-looks').onclick = ()=>{ lookPage = 1-lookPage; showLooks(); renderThumbnails(); };
 all('.switcher button').forEach(button=>button.onclick = ()=>{
   for (const tab of button.parentElement.children) {
     tab.setAttribute('aria-pressed',String(tab===button));
     $('#'+tab.getAttribute('aria-controls')).hidden = tab!==button;
   }
 });
-function setTheme(index) {
+function themeSettings(index) {
+  const design = {...state,theme:index};
   for (const key of Object.keys(themes[index])) {
     if (!designKeys.includes(key) || (key==='example' && state.locked) || (key==='palette' && state.palette===-2)) continue;
-    state[key] = themes[index][key];
+    design[key] = themes[index][key];
   }
-  state.theme = index;
+  return design;
+}
+function setTheme(index) {
+  Object.assign(state,themeSettings(index));
 }
 function chooseIndustry(index) {
   if (state.industry===index) return;
@@ -238,7 +188,7 @@ function choices(container,key,options,markup) {
 }
 
 choices('#themes','theme',themes.map(theme=>theme.name),(label,i) =>
-  '<span class="thumbnail t'+i+'"><b>'+themes[i].title+'</b></span>'+
+  '<div class="thumbnail" aria-hidden="true"></div>'+
   '<span class="tile-title">'+label+'<i>'+icon('tick')+'</i></span>');
 choices('#palettes','palette',colours.map(c=>c[0]),(_,i) =>
   '<i style="background:linear-gradient(90deg,'+colours[i][2]+' 33%,'+colours[i][1]+' 33% 67%,'+colours[i][3]+' 67%)"></i>');
@@ -251,7 +201,7 @@ choices('#buttons','button',buttons,(label,i)=>'<i class="mini-button b'+i+'">Go
 choices('#surfaces','surface',surfaces,(label,i)=>'<i class="mini-page surface'+i+'">Aa</i>'+label);
 choices('#photos','photo',photos,(label,i)=>'<i class="mini-image photo'+i+'"></i>'+label);
 choices('#strips','strip',strips,(label,i)=>'<i class="mini-strip strip'+i+'">'+[icon('mountain')+icon('compass')+icon('fold'),'<b></b><b></b><b></b>','01 &nbsp;02 &nbsp;03'][i]+'</i>'+label);
-for (const [key,labels] of [['blocks',features],['extras',extras],['ready',['Logo','Brand colours','Photos','Written copy']]]) {
+for (const [key,labels] of [['extras',extras],['ready',['Logo','Brand colours','Photos','Written copy']]]) {
   choices('#'+key,key,labels,label=>'<i>'+icon('tick')+'</i><span>'+label+'</span>');
 }
 let previousColour = $('#colour').value;
@@ -270,14 +220,13 @@ $('#colour').addEventListener('input',()=>{
 $('#colour').addEventListener('change',()=>{ pickingColour = false; previousColour = $('#colour').value; });
 
 const pageOptions = [...$('#size').options];
-const pageLabels = pageOptions.map(option=>option.textContent);
 prices.pages.forEach((price,i)=>{
   pageOptions[i].label = pageLabels[i]+' · '+(i===3?'from ':'')+pounds(price);
 });
 pageOptions[4].label = 'Help me decide · from '+pounds(prices.pages[0]);
 $('#email-type').options[1].label = 'Forwarding only · '+pounds(prices.forwarding);
 $('#email-type').options[2].label = 'One mailbox & DNS · '+pounds(prices.mailbox);
-for (const button of all('#blocks button, #extras button')) {
+for (const button of all('#extras button')) {
   const tag = document.createElement('small');
   tag.id = button.dataset.key+'-cost-'+button.dataset.index;
   button.setAttribute('aria-describedby',tag.id);
@@ -294,70 +243,17 @@ function domainCost() {
 }
 
 function calculateEstimate({size = $('#size').selectedIndex, blocks = state.blocks, services = state.extras} = {}) {
-  const rows = [];
-  const project = $('#project').selectedIndex;
-  const has = i=>services.includes(extras[i]);
-  const domain = domainCost();
-  const multi = size > 0 && size < 4;
-  const addOns = [
-    domain.price, multi || has(2) ? 0 : prices.connection, multi ? 0 : prices.launch,
-    prices.forwarding, prices.mailbox, prices.review
-  ];
-  const sectionCosts = features.map(label=>prices.sections[label] || 0);
-  const add = (label, cost)=>rows.push([label,pounds(cost)]);
-  let from = false;
-  let terms = '';
-  let once = 0;
-  let annual = 0;
-  if (project===2) {
-    once = prices.review;
-    add('One-page UX review', once);
-  } else if (project===3) {
-    const mail = $('#email-type').selectedIndex;
-    once = mail===2 ? prices.mailbox : prices.forwarding;
-    from = mail===0;
-    add(mail===2 ? 'One mailbox & DNS' : 'Email forwarding', once);
-    terms = (from ? 'Based on forwarding only. ' : '')+'Provider fees are separate.';
-  } else {
-    const tier = size===4 ? 0 : size;
-    once = prices.pages[tier];
-    from = size>=3;
-    add(pageLabels[tier]+(multi?' with launch':!has(2)?' · files only':''),once);
-    features.forEach((label,i)=>{
-      if (blocks.includes(label) && sectionCosts[i]) {
-        once += sectionCosts[i];
-        add(featureName(label),sectionCosts[i]);
-      }
-    });
-    extras.forEach((label,i)=>{
-      if (i===0 || !has(i)) return;
-      once += addOns[i];
-      rows.push([i===2?'Launch setup':label,addOns[i] ? pounds(addOns[i]) : 'Included']);
-    });
-    terms = 'Your text and images, one revision. Styling, device checks and basic SEO included.';
-    if (!multi && !has(2)) terms += ' Add launch under Features for '+pounds(prices.launch)+'.';
-    if (size===3) terms += ' Extra pages need a custom quote.';
-    if (has(0)) {
-      annual = domain.price || 0;
-      from ||= Boolean(domain.from || domain.unknown);
-      rows.push([domain.label,domain.unknown ? 'Quoted separately' : (domain.from?'From ':'')+pounds(annual)+'/year']);
-      terms += domain.unknown ? ' Domain fees excluded.' : ' Includes the first year at standard rates. Domain renewals are annual.';
-    }
-    if (has(2) || multi || has(4)) terms += ' Hosting and mailbox provider fees are separate.';
-  }
-  const label = annual ? 'First-year estimate' : 'Estimated total';
-  const total = Math.round((once+annual)*100);
-  const amount = (from?'From ':'')+pounds(total/100);
-  return {rows, label, amount, terms, total, from, addOns, sectionCosts, domain};
+  return priceDesign({size,blocks,services,industry:state.industry,project:$('#project').selectedIndex,
+    mail:$('#email-type').selectedIndex,domain:domainCost()},pounds);
 }
 
 function updateEstimate() {
-  const {rows,label,amount,terms,total,from,addOns,sectionCosts,domain} = calculateEstimate();
+  const {rows,label,amount,terms,total,from,addOns,domain} = calculateEstimate();
   const tag = value=>value ? '+'+pounds(value) : 'Included';
-  sectionCosts.forEach((cost,i)=>$('#blocks-cost-'+i).textContent = tag(cost));
   addOns.forEach((cost,i)=>$('#extras-cost-'+i).textContent = i ? tag(cost)
     : domain.unknown ? 'On request' : (domain.from?'From ':'+')+pounds(cost)+'/yr');
-  if ($('#estimate-label').textContent!==label) $('#estimate-label').textContent = label;
+  const shortLabel = phone.matches && label==='Estimated total' ? 'Estimate' : label;
+  if ($('#estimate-label').textContent!==shortLabel) $('#estimate-label').textContent = shortLabel;
   if ($('#total').textContent!==amount) $('#total').textContent = amount;
   $('#items').replaceChildren(...[...rows,[label,amount]].map(([description,value])=>{
     const row = document.createElement('div');
@@ -513,6 +409,7 @@ $('#planner-form').onsubmit = event=>{
   $('#budget').value = $('#limit').value;
   $('#goal').value = $('#priority').value;
   $('#size').selectedIndex = plan.size;
+  pageBuilder.reset();
   state.blocks = plan.blocks;
   state.extras = plan.services;
   state.launchPreference = $('#publish').value;
@@ -709,11 +606,12 @@ $('#remove-photo').onclick = ()=>{
 renderMedia();
 
 function fitPreviewText() {
-  const width = $('#sample').clientWidth;
-  if (!width) return;
-  const headline = $('#headline');
-  const logo = $('#logo');
-  const mobile = $('#browser').classList.contains('mobile');
+  fitSample($('#sample'),$('#browser').classList.contains('mobile'));
+}
+function fitSample(sample,mobile) {
+  if (!sample.clientWidth) return;
+  const headline = sample.querySelector('#headline,.sim-headline');
+  const logo = sample.querySelector('#logo,.sim-logo');
   for (const el of [headline,logo]) {
     el.style.fontSize = '';
     const start = parseFloat(getComputedStyle(el).fontSize);
@@ -723,28 +621,105 @@ function fitPreviewText() {
       el.style.fontSize = start * (ratio-.05)+'px';
     }
   }
-  $('#action').style.fontSize = $('#cta-text').value.length>17 ? (mobile?'3.5cqw':'1.45cqw') : '';
+  sample.querySelector('#action,.sim-action').style.fontSize = wording('cta-text').length>17 ? (mobile?'3.5cqw':'1.45cqw') : '';
 }
 new ResizeObserver(fitPreviewText).observe($('#sample'));
 document.fonts.ready.then(fitPreviewText);
+
+// All three sizes use the same website content. Alternate looks are rendered
+// into detached copies so browsing them never changes the brief or undo stack.
+function renderSample(site,design,root) {
+  const sample = samples[design.example];
+  const current = profiles[design.example];
+  const photo = media.photos[media.selected];
+  const scheme = design.palette===-2 ? design.logoPalette : colours[design.palette];
+  const colour = scheme?.[1] || $('#colour').value;
+  site.className = ['layout','font','corner','menu','button','surface','photo','strip']
+    .map(key=>key+design[key]).join(' ');
+  if (photo && root!==document.documentElement.style) root.removeProperty('--photo');
+  else root.setProperty('--photo','url("'+(photo?.src || 'assets/'+sample.photo+'.webp')+'")');
+  root.setProperty('--accent',colour);
+  root.setProperty('--dark',scheme?.[2] || 'color-mix(in srgb, var(--accent) 24%, #121522)');
+  root.setProperty('--tint',scheme?.[3] || 'color-mix(in srgb, var(--accent) 25%, white)');
+  root.setProperty('--position',(photo ? 50 : current.position)+'%');
+  root.setProperty('--strength',design.tint+'%');
+  site.style.setProperty('--button-ink',contrast(colour));
+  const find = selector=>site.querySelector(selector);
+  find('#logomark').setAttribute('href','#'+current.mark);
+  find('#logomark').parentElement.style.display = design.symbol && !media.logo ? '' : 'none';
+  find('#logo').hidden = !!media.logo && !design.showName;
+  find('#logo').className = 'brand-font'+design.wordmark;
+  find('#logo').textContent = wording('brand-name') || sample.brand;
+  const headline = wording('tagline');
+  find('#headline').textContent = headline || sample.title.replace('|','\n');
+  find('#headline').classList.toggle('personal',Boolean(headline));
+  find('#subtitle').textContent = sample.text;
+  const action = current.goal===$('#goal').value ? sample.action :
+    (['','Get a quote','Call us','View our work','Learn more','Book now'][$('#goal').selectedIndex] || sample.action);
+  find('#action').textContent = wording('cta-text') || action;
+  find('#action').insertAdjacentHTML('beforeend',icon('arrow'));
+  const picks = state.blocks.filter(x=>x!=='Enquiry form');
+  find('#links').textContent = (picks.join() === 'Services,About us' ? sample.links : picks.slice(0,3).map(featureName)).join('     ');
+  find('.contact').textContent = state.blocks.includes('Enquiry form') ? 'Get in touch ↗' : 'Contact ↗';
+  const highlights = state.blocks.join() === defaults.blocks.join() ? sample.highlights : state.blocks.map(featureName);
+  find('#highlights').replaceChildren(...highlights.slice(-3).map((label,i)=>{
+    const item = document.createElement('span');
+    item.innerHTML = design.strip===2 ? '<b>0'+(i+1)+'</b>' : icon([current.mark,'compass','fold'][i]);
+    item.append(label);
+    return item;
+  }));
+  find('#highlights').hidden = !highlights.length;
+  return action;
+}
+
+function renderLook(target,index) {
+  const design = index===state.theme ? state : themeSettings(index);
+  const copy = $('#sample').cloneNode(true);
+  renderSample(copy,design,target.style);
+  for (const node of [copy,...copy.querySelectorAll('[id]')]) {
+    node.classList.add('sim-'+node.id);
+    node.removeAttribute('id');
+  }
+  target.classList.toggle('branded',Boolean(media.logo || wording('brand-name')));
+  target.replaceChildren(copy);
+  if (target.classList.contains('picture')) target.prepend($('#browser .chrome').cloneNode(true));
+}
+
+function fitLooks() {
+  for (const site of all('.sim-sample')) fitSample(site,site.parentElement.classList.contains('mobile'));
+}
+const lookObserver = new ResizeObserver(fitLooks);
+lookObserver.observe($('#themes'));
+lookObserver.observe($('#pair'));
+document.fonts.ready.then(fitLooks);
+
+function renderThumbnails() {
+  if (state.step!==STYLE || !editor.hidden) return;
+  for (const button of all('#themes button')) {
+    const card = button.querySelector('.thumbnail');
+    if (button.hidden) card.replaceChildren();
+    else renderLook(card,Number(button.dataset.index));
+  }
+  fitLooks();
+}
+
 function preview() {
   const sample = samples[state.example];
-  const site = $('#sample');
-  site.className = ['layout','font','corner','menu','button','surface','photo','strip']
-    .map(key=>key+state[key]).join(' ');
-  const root = document.documentElement.style;
   const photo = media.photos[media.selected];
-  root.setProperty('--photo','url("'+(photo?.src || 'assets/'+sample.photo+'.webp')+'")');
-  root.setProperty('--accent',accent());
-  root.setProperty('--dark',palette()?.[2] || 'color-mix(in srgb, var(--accent) 24%, #121522)');
-  root.setProperty('--tint',palette()?.[3] || 'color-mix(in srgb, var(--accent) 25%, white)');
-  site.style.setProperty('--button-ink',contrast(accent()));
-  const current = profiles[state.example];
-  root.setProperty('--position',(photo ? 50 : current.position)+'%');
-  root.setProperty('--strength',state.tint+'%');
+  const action = renderSample($('#sample'),state,document.documentElement.style);
+  $('#show-name').checked = !!state.showName;
+  $('#brand-name').placeholder = sample.brand;
+  $('#tagline').placeholder = sample.title.replace('|',' ');
+  $('#cta-text').placeholder = action;
+  const brand = $('#logo').textContent;
+  for (const name of all('#wordmarks b')) {
+    name.textContent = brand.split(' ')[0].slice(0,10);
+    name.style.fontSize = name.textContent.length>7?'13px':'';
+  }
   $('.examples span').textContent = photo ? 'Homepage photo' : 'Example site';
   $('#example').textContent = photo ? 'Photo '+(media.selected+1)+' of '+media.photos.length : sample.name;
-  const slide = $('.slide');
+  $('.live').dataset.example = $('#example').textContent;
+  const slide = $('#sample .slide');
   slide.hidden = media.photos.length===1;
   slide.querySelector('b').textContent = '0'+(media.selected+1);
   slide.lastChild.textContent = '0'+(media.photos.length || 3);
@@ -755,42 +730,9 @@ function preview() {
   });
   all('#gallery button').forEach((button,i)=>button.setAttribute('aria-pressed',String(i===media.selected)));
   $('#lock-example').hidden = !!photo;
-  $('#logomark').setAttribute('href','#'+current.mark);
-  $('#logomark').parentElement.style.display = state.symbol && !media.logo ? '' : 'none';
-  $('#logo').hidden = !!media.logo && !state.showName;
-  $('#show-name').checked = !!state.showName;
   $('#lock-example').setAttribute('aria-pressed',String(state.locked));
   $('#lock-example use').setAttribute('href',state.locked?'#pin':'#unpin');
   $('#lock-example span').textContent = state.locked?'Example locked':'Lock example';
-  const brand = $('#business').value.trim() || sample.brand;
-  $('#logo').className = 'brand-font'+state.wordmark;
-  $('#logo').textContent = brand;
-  $('#brand-name').placeholder = sample.brand;
-  for (const name of all('#wordmarks b')) {
-    name.textContent = brand.split(' ')[0].slice(0,10);
-    name.style.fontSize = name.textContent.length>7?'13px':'';
-  }
-  $('#tagline').placeholder = sample.title.replace('|',' ');
-  const headline = $('#tagline').value.trim();
-  $('#headline').textContent = headline || sample.title.replace('|','\n');
-  $('#headline').classList.toggle('personal',Boolean(headline));
-  $('#subtitle').textContent = sample.text;
-  const action = current.goal===$('#goal').value ? sample.action :
-    (['','Get a quote','Call us','View our work','Learn more','Book now'][$('#goal').selectedIndex] || sample.action);
-  $('#cta-text').placeholder = action;
-  $('#action').textContent = $('#cta-text').value.trim() || action;
-  $('#action').insertAdjacentHTML('beforeend',icon('arrow'));
-  const picks = state.blocks.filter(x=>x!=='Enquiry form');
-  $('#links').textContent = (picks.join() === 'Services,About us' ? sample.links : picks.slice(0,3).map(featureName)).join('     ');
-  $('.contact').textContent = state.blocks.includes('Enquiry form') ? 'Get in touch ↗' : 'Contact ↗';
-  const highlights = state.blocks.join() === defaults.blocks.join() ? sample.highlights : state.blocks.map(featureName);
-  $('#highlights').replaceChildren(...highlights.slice(-3).map((label,i)=>{
-    const item = document.createElement('span');
-    item.innerHTML = state.strip===2 ? '<b>0'+(i+1)+'</b>' : icon([current.mark,'compass','fold'][i]);
-    item.append(label);
-    return item;
-  }));
-  $('#highlights').hidden = !highlights.length;
   fitPreviewText();
 }
 
@@ -808,19 +750,13 @@ function refresh() {
   $('#tint').value = state.tint;
   $('#tint-value').textContent = state.tint ? state.tint+'%' : 'Off';
   $('#feature-tip').hidden = !current;
+  $('#launch-options summary span').textContent = state.extras.length
+    ? state.extras.length+' selected' : 'Domain, hosting, email or UX review';
   $('#feature-tip').textContent = current ? '✦ Suggested for '+current.type.toLowerCase()+'. '+current.tip : '';
-  for (const button of all('#blocks button')) {
-    const label = features[button.dataset.index];
-    const picked = current?.picks.includes(label);
-    button.querySelector('span').textContent = featureName(label);
-    button.classList.toggle('suggested',Boolean(picked));
-    button.setAttribute('aria-label',featureName(label)+(picked?' (suggested)':''));
-    button.style.order = picked ? current.picks.indexOf(label) : features.length;
-  }
   showLooks();
   all('[data-key]').forEach(button=>{
     const {key,index} = button.dataset;
-    const selected = Array.isArray(state[key]) ? state[key].includes(key==='blocks'?features[index]:button.getAttribute('aria-label')) : state[key] === Number(index);
+    const selected = Array.isArray(state[key]) ? state[key].includes(button.getAttribute('aria-label')) : state[key] === Number(index);
     const provided = key==='ready' && alreadyShown(button.getAttribute('aria-label'));
     if (key==='ready') button.disabled = provided;
     button.setAttribute('aria-pressed',String(selected || provided));
@@ -839,6 +775,8 @@ function refresh() {
   domainNote.textContent = 'Domain request for ' + $('#address').value.trim() + '. Adam will check availability and pricing before registration.';
   updateEstimate();
   preview();
+  renderThumbnails();
+  pageBuilder.refresh();
   remember();
 }
 
@@ -878,6 +816,56 @@ function draft() {
     label+' – '+amount+'\r\n'+rows.map(row=>row.join(' · ')).join('\r\n')].join('\r\n\r\n');
 }
 const directDelivery = ()=>!serviceOnly() && $('#options').dataset.delivery==='direct';
+let widgetId, widgetScript;
+let visitorToken = '';
+function checkMessage(text,retry=false) {
+  $('#check-message').textContent = text;
+  $('#retry-check').hidden = !retry;
+}
+function checkFailed() {
+  visitorToken = '';
+  checkMessage('Verification couldn’t finish. Retry or use the email or WhatsApp options.',true);
+  return true;
+}
+function startCheck() {
+  if (!directDelivery() || state.step!==REVIEW || widgetId!==undefined) return;
+  checkMessage('Checking for spam…');
+  if (!window.turnstile) {
+    if (widgetScript) return;
+    widgetScript = document.createElement('script');
+    widgetScript.src = 'https://challenges.cloudflare.com/turnstile/v0/api.js?render=explicit';
+    const loadFailed = ()=>{
+      widgetScript.remove();
+      widgetScript = null;
+      if (directDelivery() && state.step===REVIEW) checkFailed();
+    };
+    widgetScript.onload = ()=>window.turnstile ? startCheck() : loadFailed();
+    widgetScript.onerror = loadFailed;
+    document.head.append(widgetScript);
+    return;
+  }
+  try {
+    widgetId = window.turnstile.render('#visitor-check',{
+      sitekey:$('#options').dataset.sitekey, action:'spyder_brief',
+      appearance:'interaction-only', size:'flexible', 'response-field':false,
+      callback(token) { visitorToken = token; checkMessage(''); },
+      'before-interactive-callback':()=>checkMessage('Please complete the check above.'),
+      'expired-callback':()=>{ visitorToken=''; checkMessage('Refreshing verification…'); },
+      'error-callback':checkFailed, 'timeout-callback':checkFailed,
+      'unsupported-callback':checkFailed
+    });
+  } catch { checkFailed(); }
+}
+function clearCheck() {
+  visitorToken = '';
+  if (widgetId!==undefined) window.turnstile.remove(widgetId);
+  widgetId = undefined;
+  checkMessage('');
+}
+$('#retry-check').onclick = ()=>{
+  clearCheck();
+  startCheck();
+};
 let sending = false;
 let accepted = '';
 function attachments() {
@@ -919,8 +907,19 @@ function shareableImages(plan) {
     return null;
   }
 }
+function customerChoices() {
+  const {industry,theme,layout,font,corner,menu,button,surface,photo,strip,tint,wordmark,symbol,
+    palette:scheme,showName,blocks,extras,ready} = state;
+  const {label,amount,domain} = calculateEstimate();
+  return {industry,theme,layout,font,corner,menu,button,surface,photo,strip,tint,wordmark,symbol,
+    scheme,showName:!!showName,accent:accent(),shades:scheme===-2 ? palette().slice(2,4) : [],
+    blocks,services:extras,ready:ready.filter(item=>!alreadyShown(item)),cover:media.selected,
+    size:$('#size').selectedIndex,project:$('#project').selectedIndex,goal:$('#goal').selectedIndex,
+    domain:domain.label,label,amount};
+}
 function requestKey() {
-  return JSON.stringify([draft(),$('#reply').value.trim(),attachments().map(f=>[f.name,f.size,f.file?.lastModified])]);
+  return JSON.stringify([draft(),$('#reply').value.trim(),state.example,$('#browser').classList.contains('mobile'),
+    attachments().map(f=>[f.name,f.size,f.file?.lastModified])]);
 }
 function updateSendButton() {
   const ready = !$('#pick-logo').disabled || serviceOnly();
@@ -931,16 +930,20 @@ function updateSendButton() {
   $('#whatsapp-text').disabled = $('#send').disabled;
   $('#save-email').disabled = sending || !ready;
   $('#send span').textContent = sending ? 'Please wait…' : !ready ? 'Preparing images…' : done ? 'Brief sent' :
-    direct ? 'Send brief to Adam' : attachments().length ? 'Download email with images' : 'Open email app';
+    direct ? (phone.matches ? 'Send brief' : 'Send brief to Adam') :
+    attachments().length ? (phone.matches ? 'Save email' : 'Download email with images') :
+    phone.matches ? 'Email' : 'Open email';
 }
 function updateDelivery() {
   const files = attachments();
   const direct = directDelivery();
   $('#reply-field').hidden = !direct;
+  if (direct) startCheck();
   $('#attach-note').hidden = !files.length;
   const images = shareableImages(files);
   const whatsappButton = $('.whatsapp-draft');
-  whatsappButton.querySelector('span').textContent = images ? 'Share brief with images' : 'Open WhatsApp with brief';
+  whatsappButton.querySelector('span').textContent = images ? (phone.matches ? 'Share images' : 'Share brief with images') :
+    phone.matches ? 'WhatsApp' : 'Open WhatsApp';
   whatsappButton.onclick = images ? ()=>shareBrief(images) : openBriefChat;
   $('#whatsapp-text').hidden = !images;
   $('#whatsapp-images').hidden = !files.length;
@@ -948,8 +951,12 @@ function updateDelivery() {
     ? 'Choose WhatsApp, then Adam on 07396 961 595. Check the images and text before sending. If the text is missing, use Copy brief.'
     : files.length ? 'This browser can only open the text in WhatsApp. Attach your images in the chat before sending.' : '';
   $('#save-email').hidden = !direct || !files.length;
-  $('#delivery-note').textContent = direct ? 'send your brief'+(files.length?' and the images above':'')+' via Resend to' :
-    files.length ? 'open the downloaded .eml draft in a compatible email app and send it to' : 'review the draft in your email app and send it to';
+  const simpleDraft = !direct && !files.length;
+  $('#share-note').classList.toggle('draft-only', simpleDraft);
+  $('#email').hidden = $('#delivery-end').hidden = simpleDraft;
+  $('#delivery-note').textContent = simpleDraft ? 'Choose email or WhatsApp below. You can review the message before sending.' :
+    direct ? 'Send your brief'+(files.length?' and the images above':'')+' via Resend to ' :
+    files.length ? 'Open the downloaded .eml draft in a compatible email app and send it to ' : 'Review the draft in your email app and send it to ';
   const total = files.reduce((sum,f)=>sum+f.size,0);
   $('#attachment-count').textContent = files.length+(files.length===1?' attachment':' attachments')+' · '+
     (total<1000000 ? Math.ceil(total/1000)+' KB' : (total/1000000).toFixed(1)+' MB');
@@ -972,6 +979,66 @@ function encodeFile(blob) {
     reader.onerror = ()=>reject(reader.error);
     reader.readAsDataURL(blob);
   });
+}
+
+// Render only the sample, at full size even when Review shows a tiny thumbnail.
+// Embed the local font, icons and selected photo so the SVG never needs remote resources.
+async function captureSample() {
+  const mobile = $('#browser').classList.contains('mobile');
+  const width = mobile ? 600 : 1200;
+  const sample = $('#sample').cloneNode(true);
+  const frame = document.createElement('div');
+  frame.className = mobile ? 'mobile' : '';
+  frame.style.cssText = 'position:fixed;left:-5000px;top:0;visibility:hidden;container-type:inline-size;background:white;font-family:"DM Sans",Arial,sans-serif;width:'+width+'px';
+  for (const name of ['--accent','--dark','--tint','--position','--strength']) {
+    frame.style.setProperty(name,document.documentElement.style.getPropertyValue(name));
+  }
+  for (const use of sample.querySelectorAll('use')) {
+    const symbol = document.getElementById(use.getAttribute('href').slice(1));
+    use.parentNode.setAttribute('viewBox',symbol.getAttribute('viewBox'));
+    use.replaceWith(...[...symbol.children].map(child=>child.cloneNode(true)));
+  }
+  frame.append(sample);
+  document.body.append(frame);
+  let height;
+  try {
+    fitSample(sample,mobile);
+    height = sample.offsetHeight;
+  } finally { frame.remove(); }
+  for (const property of ['position','left','top','visibility']) frame.style.removeProperty(property);
+  const css = [...document.styleSheets].filter(sheet=>sheet.href && new URL(sheet.href).origin===location.origin)
+    .flatMap(sheet=>[...sheet.cssRules])
+    .filter(rule=>rule.type===CSSRule.STYLE_RULE && !rule.cssText.includes('url('))
+    .map(rule=>rule.cssText).join('\n');
+  const asset = async (file,type)=>{
+    const response = await fetch('assets/'+file,{signal:AbortSignal.timeout(5000)});
+    if (!response.ok) throw new Error('Preview asset unavailable');
+    return 'data:'+type+';base64,'+await encodeFile(await response.blob());
+  };
+  const [photo,font] = await Promise.all([
+    media.photos[media.selected]?.src || asset(samples[state.example].photo+'.webp','image/webp'),
+    asset('dm-sans.woff2','font/woff2')
+  ]);
+  frame.style.setProperty('--photo','url("'+photo+'")');
+  const style = document.createElement('style');
+  style.textContent = '@font-face{font-family:"DM Sans";src:url("'+font+'");font-weight:100 1000}\n'+css;
+  frame.prepend(style);
+  const svg = '<svg xmlns="http://www.w3.org/2000/svg" width="'+width+'" height="'+height+'" style="width:'+width+'px;height:'+height+'px">'+
+    '<foreignObject width="100%" height="100%">'+new XMLSerializer().serializeToString(frame)+'</foreignObject></svg>';
+  const image = new Image();
+  image.src = 'data:image/svg+xml;charset=utf-8,'+encodeURIComponent(svg);
+  await image.decode();
+  const canvas = document.createElement('canvas');
+  canvas.width = width;
+  canvas.height = height;
+  const context = canvas.getContext('2d');
+  context.drawImage(image,0,0);
+  if (!context.getImageData(2,2,1,1).data[3]) throw new Error('Empty preview');
+  for (const quality of [.91,.78,.62]) {
+    const jpeg = canvas.toDataURL('image/jpeg',quality);
+    if (jpeg.startsWith('data:image/jpeg;base64,') && jpeg.length<800000) return jpeg.split(',')[1];
+  }
+  throw new Error('Preview too large');
 }
 
 // A mailto link cannot include files. Offer a complete MIME draft on static hosting.
@@ -998,8 +1065,14 @@ async function submitBrief(direct) {
     $('#reply').reportValidity();
     return;
   }
+  if (direct && !visitorToken) {
+    if ($('#retry-check').hidden) checkMessage('Please wait for verification or complete the check above.',true);
+    $('#visitor-check').scrollIntoView({block:'center'});
+    return;
+  }
   const key = requestKey();
   const plan = attachments();
+  const choices = direct ? customerChoices() : undefined;
   const brief = draft() + (plan.length ? '\r\n\r\nAttachments\r\n'+plan.map(f=>
     f.name+' — '+f.item.name+(f.file?'':' (preview copy)')).join('\r\n') : '');
   const status = $('#status');
@@ -1012,6 +1085,9 @@ async function submitBrief(direct) {
   updateSendButton();
   notify(direct?'Sending your brief…':'Preparing your email…');
   try {
+    const capture = direct ? Promise.race([
+      captureSample().catch(()=>null), new Promise(resolve=>setTimeout(()=>resolve(null),8000))
+    ]) : null;
     const files = await Promise.all(plan.map(async f=>({
       name:f.name, content:f.file ? await encodeFile(f.file) : f.item.src.split(',')[1]
     })));
@@ -1020,13 +1096,22 @@ async function submitBrief(direct) {
       notify('Open the downloaded draft in your email app, check the attachments and press Send. Nothing has been sent yet.');
       return;
     }
+    const screenshot = await capture;
+    const token = visitorToken;
+    visitorToken = '';
     const response = await fetch('/api/brief',{
-      method:'POST',headers:{'Content-Type':'application/json'},redirect:'error',
-      body:JSON.stringify({brief,reply,files}),signal:AbortSignal.timeout(45000)
+      method:'POST',headers:{'Content-Type':'application/json','X-Spyder-Token':token},redirect:'error',
+      body:JSON.stringify({brief,reply,files,choices,screenshot}),signal:AbortSignal.timeout(50000)
     });
-    if (response.status===202 && (await response.json()).accepted===true) {
+    const result = response.status===202 && await response.json();
+    if (result.accepted===true) {
       accepted = key;
-      notify('Your brief was accepted for delivery. Adam can reply to '+reply+'.','accepted');
+      notify(result.copyAccepted
+        ? 'Brief sent to Adam. Your design choices and estimate are on their way to '+reply+'.'+
+          (result.previewIncluded ? ' Both emails include the website preview.' : ' The screenshot was unavailable.')
+        : 'Brief sent to Adam. We couldn’t confirm your email copy. Choose Download text above to keep your brief and estimate.','accepted');
+    } else if (response.status===403 || response.status===503) {
+      notify('Verification failed or expired. Your brief is saved on this page. Retry once the check finishes or use the other contact options.','error');
     } else if (response.status===429) {
       notify('Too many requests. Please try again in a few minutes. Your brief is still here.','error');
     } else throw new Error();
@@ -1035,12 +1120,17 @@ async function submitBrief(direct) {
       : 'We couldn’t prepare the email. Your brief is still here. Please check the images and try again.','error');
   } finally {
     sending = false;
+    if (direct) {
+      clearCheck();
+      if (accepted!==key) startCheck();
+    }
     updateSendButton();
   }
 }
 
 function review() {
   updateDelivery();
+  const symbols = ['case-icon','colour-icon','layout-icon','list-icon','screen'];
   $('#summary').replaceChildren(...briefRows().map(([title,items,index])=>{
     const row = document.createElement('div');
     const edit = document.createElement('button');
@@ -1055,6 +1145,7 @@ function review() {
     heading.textContent = title;
     const description = document.createElement('p');
     description.textContent = items.join(index === DETAILS ? '\n' : ' · ');
+    row.innerHTML = icon(symbols[index]);
     row.append(edit,heading,description);
     return row;
   }));
@@ -1071,10 +1162,41 @@ function projectFields() {
     'What works well? What would you like to change?', 'Who visits the page? What should they do next?',
     'How many addresses do you need? Do you need to send and receive, or just forward mail?'][project];
 }
+$('#launch-options').open = !desktopBuilder.matches || state.extras.length>0;
+desktopBuilder.addEventListener('change',()=>{
+  $('#launch-options').open = !desktopBuilder.matches || state.extras.length>0;
+});
+phone.addEventListener('change',()=>{
+  updateEstimate();
+  if (state.step===REVIEW) updateDelivery();
+});
+
 function go(index,focus=true) {
+  closeEditor();
+  document.body.classList.remove('photos-open');
   const first = serviceOnly() ? DETAILS : BUSINESS;
   if (index < first) index = first;
   state.step = index;
+  document.body.classList.toggle('building',index===FEATURES);
+  document.body.classList.toggle('studio',index===STYLE || index===LAYOUT);
+  if (index!==REVIEW || serviceOnly()) clearCheck();
+  $('.controls .whatsapp').hidden = index===REVIEW;
+  $('.whatsapp-draft').hidden = index!==REVIEW;
+  $('.workspace').classList.toggle('planning',index>=FEATURES && !serviceOnly());
+  if (index>=FEATURES && !serviceOnly()) {
+    const [symbol,heading,description] = [
+      ['tick','Included in your website',$('#features .included').textContent],
+      ['compass','Still deciding?','Fill in what you know and leave the rest for Adam. You can review everything on the next step.'],
+      ['share-icon','Ready to share your brief?',directDelivery()
+        ? 'Add a reply address and complete the check to send your brief, or open WhatsApp.'
+        : 'Choose email or WhatsApp to review the message before sending it to Adam.']
+    ][index-FEATURES];
+    $('.guide use').setAttribute('href','#'+symbol);
+    $('.guide b').textContent = heading;
+    $('.guide p').textContent = description;
+  }
+  if (index===FEATURES && state.extras.length) $('#launch-options').open = true;
+  $('#stage').classList.toggle('compact',index!==STYLE && index!==LAYOUT && index!==FEATURES);
   $('#reply').disabled = index!==REVIEW || !directDelivery();
   const [,title,hint] = steps[index];
   document.body.classList.toggle('standalone',serviceOnly());
@@ -1115,6 +1237,7 @@ $('#options').addEventListener('input',event=>{
   if (event.target.type==='file') return;
   if (event.target.id==='reply') {
     event.target.setCustomValidity('');
+    if (widgetId===undefined && !sending) startCheck();
     updateSendButton();
     return;
   }
@@ -1124,6 +1247,7 @@ $('#options').addEventListener('input',event=>{
   else refresh();
 });
 $('#options').addEventListener('submit',event=>{
+  if (!editor.hidden) { event.preventDefault(); event.stopImmediatePropagation(); closeEditor(); return; }
   if (state.step===REVIEW && !directDelivery() && !attachments().length) return;
   event.preventDefault();
   event.stopImmediatePropagation();
@@ -1189,6 +1313,7 @@ all('.examples button').forEach((button,i)=>button.onclick=()=>{
 all('.devices button').forEach((button,i)=>button.onclick=()=>{
   all('.devices button').forEach(item=>item.setAttribute('aria-pressed',String(button===item)));
   $('#browser').classList.toggle('mobile',i===1);
+  if (state.step===REVIEW) updateDelivery();
 });
 const enlarged = $('#enlarged');
 const stage = $('#stage');
@@ -1203,16 +1328,140 @@ $('#zoom').onclick = ()=>{
   enlarged.append(stage);
   zoomLabel(true);
   enlarged.showModal();
+  pageBuilder.preview();
   $('#zoom').focus();
 };
 enlarged.onclose = ()=>{
   $('.workspace').prepend(stage);
   zoomLabel(false);
+  pageBuilder.preview();
   $('#zoom').focus();
 };
 
+const pair = $('#pair');
+const editor = $('#editor');
+const editable = ['brand-name','tagline','cta-text'];
+const textTargets = ['logo','headline','action'];
+const wording = id=>$('#'+(editor.hidden?'':'quick-')+id).value.trim();
+
+function editText(index=0) {
+  if (state.step!==STYLE && state.step!==LAYOUT) return;
+  if (enlarged.open) enlarged.close();
+  if (editor.hidden) {
+    for (const id of editable) {
+      const quick = $('#quick-'+id);
+      quick.value = $('#'+id).value;
+      quick.placeholder = $('#'+id).placeholder;
+    }
+    editor.hidden = false;
+    $('.choices').hidden = $('.checkout').hidden = true;
+  }
+  const input = $('#quick-'+editable[index]);
+  input.focus({preventScroll:true});
+  input.select();
+  if (!desktopBuilder.matches) input.scrollIntoView({block:'nearest'});
+}
+function closeEditor(cancel=false) {
+  if (editor.hidden) return;
+  if (!cancel) {
+    for (const id of editable) $('#'+id).value = $('#quick-'+id).value;
+    $('#business').value = $('#brand-name').value;
+  }
+  editor.hidden = true;
+  $('.choices').hidden = $('.checkout').hidden = false;
+  all('.editing-text').forEach(node=>node.classList.remove('editing-text'));
+  refresh();
+  $('#wording').focus({preventScroll:true});
+}
+textTargets.forEach((target,i)=>{
+  $('#'+target).onclick = ()=>editText(i);
+  $('#quick-'+editable[i]).onfocus = ()=>{
+    textTargets.forEach((id,j)=>$('#'+id).classList.toggle('editing-text',i===j));
+  };
+});
+editor.oninput = event=>{
+  event.stopPropagation();
+  renderSample($('#sample'),state,document.documentElement.style);
+  fitPreviewText();
+};
+editor.onkeydown = event=>{
+  if (event.key==='Escape' || (event.key==='Enter' && !event.isComposing && event.target.matches('input'))) {
+    event.preventDefault();
+    closeEditor(event.key==='Escape');
+  }
+};
+$('#wording').onclick = ()=>editText();
+$('#finish').onclick = ()=>closeEditor();
+$('#cancel').onclick = ()=>closeEditor(true);
+$('#examples').onclick = ()=>{
+  closeEditor();
+  document.body.classList.add('photos-open');
+  $('#return-photos').focus({preventScroll:true});
+};
+$('#return-photos').onclick = ()=>{
+  document.body.classList.remove('photos-open');
+  $('#examples').focus({preventScroll:true});
+};
+
+function compareDevices(mobile) {
+  pair.classList.toggle('phones',mobile);
+  all('.pair-mode button').forEach((button,i)=>button.setAttribute('aria-pressed',String(Boolean(i)===mobile)));
+  for (const picture of all('#pair .picture')) picture.classList.toggle('mobile',mobile);
+  fitLooks();
+}
+all('.pair-mode button').forEach((button,i)=>button.onclick=()=>compareDevices(Boolean(i)));
+$('#compare').onclick = ()=>{
+  closeEditor();
+  $('#pair .duo').replaceChildren();
+  const order = lookOrder();
+  const other = order.find(i=>i!==state.theme && themes[i].layout!==state.layout && themes[i].palette!==state.palette)
+    ?? order.find(i=>i!==state.theme);
+  for (const [n,index] of [state.theme,other].entries()) {
+    const item = document.createElement('section');
+    const letter = 'AB'[n];
+    item.innerHTML = '<div class="pair-label"><b>'+letter+'</b><select aria-label="Style '+letter+'"></select>'+
+      '<span class="dots" aria-hidden="true"><i></i><i></i><i></i></span></div>'+
+      '<div class="picture" role="img"></div><button class="use"></button>';
+    $('#pair .duo').append(item);
+    const select = item.querySelector('select');
+    const picture = item.querySelector('.picture');
+    const use = item.querySelector('.use');
+    for (const i of order) select.add(new Option(themes[i].name,i));
+    select.value = index;
+    function draw() {
+      const i = Number(select.value);
+      renderLook(picture,i);
+      picture.setAttribute('aria-label',themes[i].name+' preview for '+picture.querySelector('.sim-logo').textContent);
+      item.querySelectorAll('.dots i').forEach((dot,k)=>{
+        dot.style.background = picture.style.getPropertyValue(['--dark','--accent','--tint'][k]);
+        dot.style.setProperty('--accent',picture.style.getPropertyValue('--accent'));
+      });
+      use.classList.toggle('active',i===state.theme);
+      use.innerHTML = i===state.theme ? icon('tick')+' Keep '+themes[i].name : 'Use '+themes[i].name+icon('arrow');
+      fitSample(picture.lastElementChild,picture.classList.contains('mobile'));
+    }
+    select.onchange = draw;
+    use.onclick = ()=>{
+      pair.close();
+      if (Number(select.value)===state.theme) return;
+      beforeDesignChange();
+      state.styled = true;
+      setTheme(Number(select.value));
+      lookPage = selectedPage();
+      refresh();
+    };
+    draw();
+  }
+  pair.showModal();
+  compareDevices($('#browser').classList.contains('mobile') || phone.matches);
+};
+$('#pair .dismiss').onclick = ()=>pair.close();
+pair.onclose = ()=>{ if (!pair.open) $('#pair .duo').replaceChildren(); };
+
+pageBuilder.init();
 const request = new URLSearchParams(location.hash.slice(1));
 const domain = request.get('domain') || '';
+const initialExample = samples.findIndex(sample => sample.photo === request.get('example'));
 if (/^[a-z0-9](?:[a-z0-9-]{0,61}[a-z0-9])?\.(co\.uk|com)$/.test(domain)) {
   if (serviceOnly()) $('#project').selectedIndex = 0;
   $('#address').value = domain;
@@ -1224,6 +1473,7 @@ if (/^[a-z0-9](?:[a-z0-9-]{0,61}[a-z0-9])?\.(co\.uk|com)$/.test(domain)) {
 } else if (!restored && (service === 'ux' || service === 'email')) {
   selectService(service === 'ux' ? 2 : 3);
 } else {
+  if (!restored && initialExample >= 0) chooseIndustry(initialExample);
   go(state.step,false);
 }
 if (location.protocol !== 'file:' && domain) history.replaceState(null,'',location.pathname);

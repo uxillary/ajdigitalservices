@@ -1,0 +1,37 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 560 310">
+  <defs>
+    <linearGradient id="roof" x2=".1" y2="1"><stop stop-color="#4a86ff"/><stop offset="1" stop-color="#1239c8"/></linearGradient>
+    <linearGradient id="room" x2=".2" y2="1"><stop stop-color="#fbf8eb"/><stop offset="1" stop-color="#ffe2bd"/></linearGradient>
+    <g id="window">
+      <rect width="60" height="62" rx="5" fill="#fff" stroke="#d7bfae" stroke-width="2"/>
+      <path fill="#a8dafa" d="M5 5H28V29H5ZM32 5H55V29H32ZM5 33H28V57H5ZM32 33H55V57H32Z"/>
+      <path stroke="#fff" stroke-width="3" opacity=".7" d="m9 24 13-14m13 36 10-10"/>
+    </g>
+    <g id="plant" fill="#25957c">
+      <path d="M0 0q-42-31-29-40 18-9 29 40m0 0q-11-69 5-60 12 8-5 60m0 0q16-53 28-38 6 12-28 38"/>
+      <path fill="#ff9462" d="M-17-10H17L12 20H-12Z"/>
+    </g>
+  </defs>
+  <ellipse fill="#b7d1f1" cx="280" cy="287" rx="269" ry="14"/>
+  <path fill="#b8d7fa" d="M24 261Q2 160 62 185L115 264ZM476 265Q470 188 496 169Q528 146 515 215Q570 157 532 265Z"/>
+  <rect x="67" y="88" width="426" height="191" rx="6" fill="#6881b8"/>
+  <path fill="url(#room)" d="M78 95H273V268H78Z"/>
+  <path fill="#e1efff" d="M286 95H482V268H286Z"/>
+  <path fill="#ff8b5a" d="M400 18h42v57h-42z"/>
+  <rect x="394" y="14" width="54" height="12" rx="3" fill="#ea6847"/>
+  <path fill="url(#roof)" d="M33 103 131 22Q137 17 146 17H413L528 103Z"/>
+  <rect x="31" y="96" width="498" height="13" rx="6" fill="#172f77"/>
+  <use href="#window" x="97" y="131"/><use href="#window" x="391" y="131"/>
+  <rect x="90" y="215" width="118" height="44" rx="6" fill="#ffaa6b"/>
+  <path stroke="#985339" stroke-width="7" d="M102 257v12m93-12v12"/>
+  <rect x="86" y="211" width="126" height="9" rx="4" fill="#c47651"/>
+  <path d="M150 220v39" stroke="#ffddbd" stroke-width="3"/>
+  <use href="#plant" transform="translate(240 252) scale(.8)"/>
+  <use href="#plant" transform="translate(449 252) scale(.8)"/>
+  <rect x="311" y="212" width="110" height="10" rx="5" fill="#b47758"/>
+  <path stroke="#90503d" stroke-width="9" d="M324 218v50m85-50v50"/>
+  <rect x="332" y="166" width="66" height="44" rx="5" fill="#27365b"/>
+  <rect x="336" y="170" width="58" height="36" rx="3" fill="url(#roof)"/>
+  <rect x="326" y="206" width="78" height="6" rx="3" fill="#828eab"/>
+  <path d="M53 279H507" stroke="#27365b" stroke-width="14" stroke-linecap="round"/>
+</svg>
