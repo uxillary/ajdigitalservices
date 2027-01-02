@@ -10,11 +10,12 @@
   <link rel="preload" href="assets/dm-sans.woff2" as="font" type="font/woff2" crossorigin>
   <link rel="stylesheet" href="styles.css?v=fife-1">
   <link rel="stylesheet" href="spyder-web.css?v=fife-1">
-  <script src="site.js?v=fife-1" defer></script>
+  <script src="enquiry-options.js" defer></script>
+  <script src="site.js?v=steps-1" defer></script>
   <script src="spyder-design.js?v=copy-1" defer></script>
   <link rel="stylesheet" href="spyder-page.css?v=fife-1">
   <script src="spyder-page.js?v=fife-1" defer></script>
-  <script src="spyder-web.js?v=fife-1" defer></script>
+  <script src="spyder-web.js?v=steps-1" defer></script>
 </head>
 <body>
   <svg class="symbols" aria-hidden="true">
@@ -298,6 +299,7 @@
               <label for="name">Your name</label>
               <input id="name" maxlength="60" autocomplete="name" placeholder="How should Adam address you?">
             </div>
+            <select id="discovery" aria-label="How did you find me? (optional)" hidden></select>
             <small>Please leave out passwords and private account details.</small>
           </section>
           <section id="review" hidden>
@@ -311,7 +313,7 @@
             <p id="whatsapp-images" hidden></p>
             <div id="share-note">
               <strong class="phone-only">Ready to share your brief?</strong>
-              <p><span id="delivery-note"></span><a id="email" href="mailto:mail@adamj.link">mail@adamj.link</a><span id="delivery-end">.</span></p>
+              <p><span id="delivery-note"></span><a id="email" href="mailto:hello@ajdigitalservices.co.uk">hello@ajdigitalservices.co.uk</a><span id="delivery-end">.</span></p>
             </div>
             <div id="reply-field" hidden>
               <label for="reply">Where can Adam reply?</label>

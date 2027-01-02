@@ -10,6 +10,7 @@ export const categories = ['Home tech', 'Everyday skills', 'Small business'];
 export const guides = [
   {
     slug:'slow-laptop', icon:'slow', colour:'sky', category:0, help:'laptop',
+    request:'Could you help me speed up my laptop?',
     title:'Why is my laptop so slow?', label:'Slow laptop?', hint:'Find what slows it down.',
     keywords:'computer pc windows freezing mac speed start boot browser apps tabs',
     intro:'Compare a fresh start with your usual mix of apps. You can narrow down the cause without installing anything.',
@@ -28,6 +29,7 @@ export const guides = [
   },
   {
     slug:'patchy-wifi', icon:'signal', colour:'mint', category:0, help:'wifi',
+    request:'Could you help me improve my Wi-Fi upstairs?',
     title:'How can I improve Wi-Fi upstairs?', label:'Patchy Wi-Fi?', hint:'Find the weak spot at home.',
     keywords:'wifi wi-fi internet broadband router signal slow connection upstairs downstairs drops buffering',
     intro:'Try the same device in two rooms. It’s a quick way to tell whether distance from the router makes a difference.',
@@ -42,6 +44,7 @@ export const guides = [
   },
   {
     slug:'printer-offline', icon:'print', colour:'peach', category:0, help:'printer',
+    request:'Could you help me get my printer back online?',
     title:'Why does my printer say offline?', label:'Printer offline?', hint:'Check where the page is going.',
     keywords:'offline printing ink paper jam queue wireless usb print pdf',
     intro:'Check the printer, its connection and the printer name on your screen before sending another copy.',
@@ -60,6 +63,7 @@ export const guides = [
   },
   {
     slug:'bigger-text', icon:'text', colour:'lilac', category:1,
+    request:'Could you help me make the text bigger?',
     title:'How do I make text bigger?', label:'Text too small?', hint:'Try a more comfortable size.',
     keywords:'eyesight phone android iphone ipad tablet screen reading accessibility font size zoom windows older bigger increase large larger',
     intro:'Try a few sizes here first. Then use the instructions for your own phone, tablet or Windows computer.',
@@ -78,6 +82,7 @@ export const guides = [
   },
   {
     slug:'video-calls', icon:'call', colour:'peach', category:1,
+    request:'Could you help me get the sound working on a video call?',
     title:'Why can’t they hear me on a video call?', label:'No sound on a call?', hint:'Practise using the microphone.',
     keywords:'microphone mute camera sound speaker video call meet zoom teams family audio hear',
     intro:'Your microphone sends your voice. Your speakers play the other person’s voice. Start by checking which way the sound is missing.',
@@ -96,6 +101,7 @@ export const guides = [
   },
   {
     slug:'helping-a-relative', icon:'together', colour:'sky', category:1,
+    request:'Could you help a relative get more comfortable with tech?',
     title:'How can I help an older relative with tech?', label:'Helping a relative?', hint:'Make a simple reminder card.',
     keywords:'older people seniors elderly parents family fife computer help patient beginners notes practice reminders',
     intro:'Pick one thing they want to do on their own. Give them the device and time to practise, with a short reminder they can keep.',
@@ -114,6 +120,7 @@ export const guides = [
   },
   {
     slug:'website-cost-fife', icon:'web', colour:'peach', category:2, help:'web',
+    request:'Could you help me work out what a website would cost?',
     title:'How much does a website cost in Fife?', label:'Website costs?', hint:'Compare a few starting prices.',
     keywords:'business website web design pricing cost price fife uk estimate quote hosting launch',
     intro:'Compare AJ’s starting prices for a small business site. The right size depends on what customers need to find.',
@@ -133,6 +140,7 @@ export const guides = [
   },
   {
     slug:'business-email', icon:'mail', colour:'mint', category:2, help:'email',
+    request:'Could you help me choose a business email setup?',
     title:'Do I need a business email address?', label:'Business email?', hint:'See where replies come from.',
     keywords:'professional business email mailbox forwarding domain dns address send reply inbox',
     intro:'An address using your business name can be easier to recognise. The key question is which address customers should see when you reply.',
@@ -151,6 +159,7 @@ export const guides = [
   },
   {
     slug:'choosing-a-domain', icon:'domain', colour:'lilac', category:2, help:'domain',
+    request:'Could you help me choose a domain name?',
     title:'How do I choose a domain name?', label:'Choosing a domain?', hint:'Try the say-it-aloud test.',
     keywords:'business website web address url domain registration name co.uk com renewal',
     intro:'A good name should be easy to say on a call and easy to type afterwards. Test a few spellings before you pay.',

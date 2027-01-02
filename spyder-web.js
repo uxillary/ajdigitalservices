@@ -806,7 +806,7 @@ function briefRows() {
     $('#project').selectedIndex===3 && read('email-type'),
     serviceOnly() && read('business') && 'Business: '+read('business'),read('address') && 'Website or domain: '+read('address'),
     !serviceOnly() && read('goal') && 'Goal: '+read('goal'),
-    !serviceOnly() && materials.length && 'Materials available: '+materials.join(', '),read('notes'),read('name') && 'Name: '+read('name')].filter(Boolean),DETAILS]);
+    !serviceOnly() && materials.length && 'Materials available: '+materials.join(', '),read('notes'),read('name') && 'Name: '+read('name'),discoveryLine()].filter(Boolean),DETAILS]);
   return rows;
 }
 function draft() {

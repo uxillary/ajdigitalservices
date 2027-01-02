@@ -24,12 +24,23 @@ document.addEventListener('keydown', event => {
   }
 });
 
+const discovery = document.querySelector('#discovery');
+if (discovery && typeof enquiryOptions !== 'undefined') {
+  discovery.add(new Option(discovery.getAttribute('aria-label'), ''));
+  for (const source of enquiryOptions.sources) discovery.add(new Option(source));
+  discovery.hidden = false;
+}
+function discoveryLine() {
+  return discovery?.value ? 'How I found AJ – ' + discovery.value : '';
+}
+
 function setupHome() {
-  const dialog = document.querySelector('dialog');
+  const dialog = document.querySelector('dialog[aria-labelledby="service-title"]');
   const service = document.querySelector('#service');
   const statusLine = document.querySelector('#status');
   const form = document.querySelector('form');
   const message = document.querySelector('#message');
+  const preview = form.querySelector('.draft-preview');
   const choices = document.querySelector('#service-options');
   const support = 'Tech support';
   const [computer,web,mail] = document.querySelectorAll('.service .icon');
@@ -56,9 +67,11 @@ function setupHome() {
     choices.append(button);
   }
   let suggested = '';
+  let suggestedService = support;
+  let syncShortcuts;
   function syncChoice() {
     for (const button of choices.children) button.setAttribute('aria-pressed', button.value===service.value);
-    if (service.value!==support && message.value===suggested) {
+    if (service.value!==suggestedService && message.value===suggested) {
       message.value = suggested = '';
       message.setCustomValidity('');
     }
@@ -70,14 +83,17 @@ function setupHome() {
     syncChoice();
     statusLine.textContent = '';
     if (issue !== undefined && (!message.value.trim() || message.value === suggested)) {
+      suggestedService = support;
       message.value = suggested = issue;
       message.setCustomValidity('');
     }
+    updatePreview();
   }
   for (const link of document.querySelectorAll('[data-issue]')) {
     link.addEventListener('click', () => chooseSupport(link.dataset.issue));
   }
-  const help = new URLSearchParams(location.search).get('help');
+  const params = new URLSearchParams(location.search);
+  const help = params.get('help');
   if (['laptop','wifi','printer'].includes(help)) {
     chooseSupport(document.getElementById(help).querySelector('[data-issue]').dataset.issue);
   }
@@ -86,6 +102,38 @@ function setupHome() {
   if (Object.hasOwn(enquiry, help)) {
     service.value = enquiry[help];
     syncChoice();
+  }
+  const slug = params.get('guide');
+  if (typeof enquiryOptions !== 'undefined' && Object.hasOwn(enquiryOptions.guides,slug)) {
+    const guide = enquiryOptions.guides[slug];
+    const part = params.get('step');
+    const step = /^[1-3]$/.test(part) && guide.steps[Number(part)-1];
+    const detail = step && (guide.icon === 'text' ? step : 'Step '+part+' – '+step);
+    const back = document.querySelector('#guide-return');
+    back.href = '/help/'+slug+(step ? '#step-'+part : '');
+    back.querySelector('use').setAttribute('href','/assets/help.svg#'+guide.icon);
+    back.querySelector('b').textContent = guide.label;
+    back.querySelector('small').textContent = detail || 'Free tech guide';
+    back.hidden = false;
+    service.value = suggestedService = enquiry[guide.help] || support;
+    syncChoice();
+    if (!message.value.trim() || message.value === suggested) {
+      const context = !step ? 'I’ve been reading your guide.' : guide.icon === 'text'
+        ? 'I’m following the '+step+' instructions.' : 'I’m on step '+part+' of your guide ('+step+').';
+      const guideMessage = guide.request+'\n'+context;
+      message.value = suggested = guideMessage;
+      // Direct contact shortcuts carry only the public guide wording.
+      const topic = encodeURIComponent(suggested);
+      const emailLink = document.querySelector('.contact-links a:first-child');
+      const chatLink = document.querySelector('.contact-links a[href^="https://wa.me/"]');
+      syncShortcuts = () => {
+        const onGuide = service.value === (enquiry[guide.help] || support) && message.value === guideMessage;
+        if (emailLink.protocol === 'mailto:') emailLink.search = onGuide ? '?body='+topic : '';
+        chatLink.search = onGuide ? '?text='+topic : '';
+      };
+      syncShortcuts();
+      window.addEventListener('load',syncShortcuts);
+    }
   }
   function openGuide() {
     const guide = document.getElementById(location.hash.slice(1));
@@ -113,9 +161,17 @@ function setupHome() {
     const name = document.querySelector('#name').value.trim();
     return ['Hi Adam,', '', 'Could you give me a quote for the following?', '',
       ...(service.value ? ['Service: ' + service.value] : []),
-      message.value.trim(), '', 'Thanks,', name].join('\r\n');
+      message.value.trim(), ...(discoveryLine() ? ['',discoveryLine()] : []), '', 'Thanks,', name].join('\r\n');
   }
+  preview.hidden = false;
+  function updatePreview() {
+    syncShortcuts?.();
+    if (preview.open) preview.querySelector('p').textContent = quoteBody();
+  }
+  preview.addEventListener('toggle',updatePreview);
+  window.addEventListener('pageshow',updatePreview);
   form.addEventListener('input', () => {
+    updatePreview();
     message.setCustomValidity(message.value.trim() ? '' : 'Please add a few details.');
   });
   setupDraft(form, () => service.value ? 'Quote request – ' + service.value : 'Quote request', quoteBody);
@@ -129,13 +185,13 @@ function openWhatsAppDraft(text, status) {
 }
 
 function setupDraft(form, subject, body) {
-  const email = document.querySelector('#email').textContent.trim();
-  const destination = (form.querySelector('.whatsapp-draft') ? 'WhatsApp or ' : '') + 'an email to ' + email + '.';
+  const getEmail = () => document.querySelector('#email').textContent.trim();
   const status = form.querySelector('[role="status"]');
   form.addEventListener('input', () => { status.textContent = ''; });
   form.addEventListener('submit', event => {
     event.preventDefault();
     if (event.submitter?.value === 'whatsapp') return openWhatsAppDraft(body(), status);
+    const email = getEmail();
     status.textContent = 'Send the draft in your email app. If it didn’t open, copy the message and email it to ' + email + '.';
     window.location.href = 'mailto:' + email + '?subject=' + encodeURIComponent(subject())
       + '&body=' + encodeURIComponent(body());
@@ -143,6 +199,7 @@ function setupDraft(form, subject, body) {
   form.querySelector('.copy').addEventListener('click', async () => {
     if (!form.reportValidity()) return;
     const text = body();
+    const destination = (form.querySelector('.whatsapp-draft') ? 'WhatsApp or ' : '') + 'an email to ' + getEmail() + '.';
     try {
       await navigator.clipboard.writeText(text);
       status.textContent = 'Copied. Paste your request into ' + destination;
@@ -157,7 +214,39 @@ function setupDraft(form, subject, body) {
   });
 }
 
+function setupProjects(preview) {
+  const views = preview.querySelectorAll('.views button');
+  const fullImage = preview.querySelector('.project-image');
+  let images;
+  function showView(index) {
+    views.forEach((button, i) => button.setAttribute('aria-pressed', String(i === index)));
+    const image = images[index].cloneNode();
+    image.loading = 'eager';
+    fullImage.href = image.src;
+    fullImage.replaceChildren(image);
+    preview.querySelector('figcaption').textContent = image.dataset.note;
+  }
+  views.forEach((button, index) => button.addEventListener('click', () => showView(index)));
+  for (const link of document.querySelectorAll('.screens')) {
+    link.setAttribute('aria-haspopup','dialog');
+    link.addEventListener('click', event => {
+      if (event.ctrlKey || event.metaKey || event.shiftKey || event.altKey) return;
+      event.preventDefault();
+      const project = link.closest('.project');
+      images = link.querySelectorAll('img');
+      preview.querySelector('h2').textContent = project.querySelector('h3').textContent;
+      preview.querySelector('.project-link').replaceChildren(project.querySelector('.text-link').cloneNode(true));
+      showView(matchMedia('(max-width:740px)').matches ? 1 : 0);
+      preview.showModal();
+      preview.scrollTop = 0;
+    });
+  }
+  preview.querySelector('.close').addEventListener('click', () => preview.close());
+}
+
 if (document.querySelector('#service-title')) setupHome();
+const projectPreview = document.querySelector('#project-preview');
+if (projectPreview) setupProjects(projectPreview);
 
 const wifiDemo = document.querySelector('.wifi-demo');
 if (wifiDemo) {
@@ -194,7 +283,7 @@ document.querySelector('.symbols').insertAdjacentHTML('beforeend', `
   </symbol>`);
 const whatsapp = document.createElement('a');
 whatsapp.className = 'whatsapp';
-whatsapp.href = document.querySelector('#contact a[href^="https://wa.me/"]')?.href || 'https://wa.me/447396961595';
+whatsapp.href = document.querySelector('#contact a[href^="https://wa.me/"]')?.href.split('?')[0] || 'https://wa.me/447396961595';
 whatsapp.target = '_blank';
 whatsapp.rel = 'noopener noreferrer';
 whatsapp.setAttribute('aria-label', 'Message Adam on WhatsApp (opens in a new tab)');

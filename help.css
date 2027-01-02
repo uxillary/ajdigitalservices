@@ -48,6 +48,26 @@ main.wrap { padding-block:0 44px }
 .ask p { color:#eef4ff; font-size:17px; margin-top:10px }
 .ask .btn { background:white; color:var(--ink); flex:none }
 .ask .btn:hover { background:#dcecff }
+.step-help { margin-top:36px; padding:28px 3% 18px; border-radius:24px }
+.step-intro,.step-links a { display:flex; align-items:center; gap:16px }
+.step-intro h2 { font-size:clamp(28px,3vw,38px) }
+.step-intro p { margin-top:6px; font-size:18px; color:var(--ink) }
+.step-links { display:grid; grid-template-columns:repeat(3,1fr); gap:14px; margin:20px 0 8px }
+.step-links a { background:white; color:var(--ink); border-radius:16px; padding:16px; gap:12px; font-size:18px; line-height:1.25; font-weight:690; letter-spacing:-.025em; box-shadow:0 4px 10px #1018310a }
+.step-links b { display:grid; place-items:center; width:36px; height:36px; flex:none; color:white; background:var(--blue); border-radius:50% }
+.step-links a span { margin-left:auto; color:var(--blue); font-size:24px }
+.step-links a:is(:hover,:focus-visible) { box-shadow:inset 0 0 0 2px var(--blue); color:var(--blue) }
+.step-help .text-link { min-height:44px; text-decoration:underline; text-underline-offset:4px }
+.instructions li:target { background:#fff6d4; border-radius:12px }
+@media(max-width:900px) {
+  .step-help { padding:22px 18px 12px }
+  .step-intro { gap:10px }
+  .step-intro .object { width:66px; height:60px }
+  .step-intro p { font-size:16px }
+  .step-links { grid-template-columns:1fr; gap:10px }
+  .step-links a { padding:12px; font-size:17px }
+  .step-help .text-link { font-size:16px }
+}
 
 /* Individual guides */
 .trail { padding:26px 0; margin-bottom:14px }
@@ -168,7 +188,7 @@ ul.instructions li::before { content:'Aa'; font-size:16px }
 }
 @media print {
   :root { background:white }
-  body header,footer,.skip,.trail,.ask,.after>div+div,.whatsapp,.controls,.switch,.reading label,#share-status { display:none !important }
+  body header,footer,.skip,.trail,.ask,.step-help,.after>div+div,.whatsapp,.controls,.switch,.reading label,#share-status { display:none !important }
   main.wrap { width:100%; padding:0 }
   .lesson,.after { display:block }
   .board { width:100%; padding:10px; break-inside:avoid; background:white }

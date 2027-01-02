@@ -1,0 +1,332 @@
+<!doctype html>
+<html lang="en-GB">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="robots" content="noindex">
+  <title>Search &amp; enquiries | AJ local report</title>
+  <link rel="stylesheet" href="/styles.css">
+  <link rel="icon" href="/assets/aj.svg">
+  <script src="/enquiry-options.js"></script>
+  <style>
+    [hidden] {display:none!important}
+    .bar,.toolbar,.right,.metric,.row {display:flex;align-items:center;gap:16px;justify-content:space-between}
+    .bar {min-height:76px}
+    .local {display:flex;align-items:center;gap:8px;color:#234465;font-weight:640}
+    main {padding:42px 0 64px}
+    h1 {font-size:clamp(37px,4.6vw,68px);letter-spacing:-.065em}
+    h2 {font-size:clamp(24px,2.1vw,32px);letter-spacing:-.045em}
+    .toolbar,.right {flex-wrap:wrap}
+    .right {gap:10px}
+    .btn {min-height:48px;padding-inline:20px;gap:8px}
+    #month {width:auto;margin:0;min-height:48px;padding:10px 14px;border-radius:14px;font-weight:650}
+    .metrics {display:grid;grid-template-columns:repeat(3,1fr);gap:18px;margin:30px 0 18px}
+    .metric {position:relative;border-radius:24px;padding:24px;gap:4px}
+    .metric svg,.tool-icon {width:32%;height:auto;aspect-ratio:120/104;stroke:none;filter:drop-shadow(0 6px 5px #213b7822)}
+    .metric h2 {font-size:20px;letter-spacing:-.035em}
+    .metric strong {display:block;font-size:clamp(36px,3.5vw,52px);letter-spacing:-.06em}
+    small {display:block;font-size:15px;line-height:1.45;color:var(--body)}
+    #notice:not(:empty) {margin:16px 0;padding:14px;background:#fff3c7;border-radius:12px}
+    .panels {display:grid;grid-template-columns:1fr 1fr;gap:22px;margin-top:28px}
+    .panel {border:1px solid #dce0e8;border-radius:24px;padding:26px;background:white}
+    .panel p, dialog p {font-size:17px;margin:10px 0 18px}
+    .row button,.panel a,dialog a,.remove {color:#133fce;text-decoration:underline;text-underline-offset:4px;font-weight:650}
+    .row button,.remove {min-height:44px}
+    #scope {display:flex;align-items:center;gap:10px;min-height:44px;margin:-8px 0 10px;cursor:pointer}
+    #only-search {width:21px;height:21px;margin:0;accent-color:var(--blue)}
+    .row {padding:16px 0;border-top:1px solid #e1e6ef}
+    .row div {flex:1}
+    .row strong {font-size:21px;letter-spacing:-.04em}
+    meter {display:block;width:100%;height:14px;margin-top:5px;accent-color:var(--blue)}
+    meter::-webkit-meter-bar {background:#e8efff;border:0}
+    meter::-webkit-meter-optimum-value {background:#164afa;border-radius:8px}
+    #records {margin-top:24px}
+    #records summary {padding:14px 0}
+    #records .row {padding-block:8px}
+    .tool-icon {width:62px}
+    .empty {display:flex;gap:16px;align-items:center;background:#f4f7ff;padding:18px;border-radius:16px;line-height:1.5}
+    .empty b {display:block}
+    #note {margin-top:24px}
+    .close {width:44px;height:44px;top:18px;right:18px;font-size:26px}
+    dialog .btn {width:100%}
+    dialog [role=alert] {color:#a32314;margin:14px 0}
+    input[type=file] {padding:14px 8px}
+    @media(max-width:1100px) {
+      .metric {padding:18px}
+      .metric svg {width:24%}
+      .metric h2 {font-size:18px}
+    }
+    @media(max-width:850px) {
+      .panels {grid-template-columns:1fr}
+      .metrics {gap:10px}
+      .metric {flex-direction:column-reverse;align-items:start;justify-content:start}
+      .metric svg {width:65px}
+    }
+    @media(max-width:740px) {
+      .brand {font-size:18px}
+      .local {font-size:14px}
+      main {padding-top:26px}
+      .metrics {grid-template-columns:1fr;margin-top:18px}
+      .metric {flex-direction:row;align-items:center;justify-content:space-between;padding:14px 20px;border-radius:18px}
+      .metric svg {width:90px}
+      .metric strong {font-size:32px}
+      .right {width:100%;display:grid;grid-template-columns:1fr 1fr}
+      #month {width:100%;grid-column:1/-1}
+      .right button {font-size:15px;width:100%;padding:6px}
+      .panel {padding:18px}
+      .row {gap:8px}
+      .empty {padding:12px;gap:10px}
+      .tool-icon {width:48px}
+    }
+  </style>
+</head>
+<body>
+<header>
+  <div class="wrap bar">
+    <a class="brand" href="/"><img src="/assets/aj.svg" alt="AJ" width="50" height="36">Digital Services</a>
+    <span class="local"><svg aria-hidden="true" viewBox="0 0 24 24"><rect x="5" y="10" width="14" height="11" rx="2"/><path d="M8 10V7a4 4 0 1 1 8 0v3m-4 5v2"/></svg>Local report</span>
+  </div>
+</header>
+<main class="wrap">
+  <div class="toolbar">
+    <h1>Search <span>&amp;</span> enquiries</h1>
+    <div class="right">
+      <input id="month" type="month" aria-label="Report month" required>
+      <button class="btn outline" id="import">Import clicks</button>
+      <button class="btn dark" id="add">+ Log enquiry</button>
+    </div>
+  </div>
+  <div id="notice" role="status"></div>
+  <div class="metrics">
+    <section class="metric sky"><div><h2>Google clicks</h2><strong id="clicks">—</strong><small id="impressions">Awaiting export</small></div>
+      <svg aria-hidden="true"><use href="/assets/help.svg#domain"/></svg></section>
+    <section class="metric mint"><div><h2>Enquiries received</h2><strong id="received">0</strong><small>Logged by you</small></div>
+      <svg aria-hidden="true"><use href="/assets/help.svg#mail"/></svg></section>
+    <section class="metric peach"><div><h2>From a search</h2><strong id="organic">0</strong><small>Reported by customers</small></div>
+      <svg aria-hidden="true"><use href="/assets/help.svg#together"/></svg></section>
+  </div>
+  <small>Search includes Google and other search engines. Ads and Maps are separate choices. Clicks and received messages are counted independently.</small>
+  <div class="panels">
+    <section class="panel">
+      <h2>What people find on Google</h2>
+      <p>Clicks on AJ pages in the selected month.</p>
+      <div id="pages"></div>
+      <button id="remove-search" class="remove" hidden>Remove this import</button>
+    </section>
+    <section class="panel">
+      <h2>Where people ask for help</h2>
+      <p>Follow a link to review the page or step they mentioned.</p>
+      <label id="scope" hidden><input type="checkbox" id="only-search">Search enquiries only</label>
+      <div id="topics" aria-live="polite"></div>
+    </section>
+  </div>
+  <details id="records" hidden><summary>Received enquiries</summary><div></div></details>
+  <small id="note">Saved only in this browser on this local address. Clearing site data will remove your reports. No names, addresses or message text are needed.</small>
+</main>
+<dialog id="entry" aria-labelledby="entry-title">
+  <button class="close" aria-label="Close">+</button>
+  <h2 id="entry-title">Log an enquiry</h2>
+  <p>Count each new conversation once, when you receive it in <b class="period"></b>.</p>
+  <form>
+    <label for="source">How did they find AJ?</label><select id="source"></select>
+    <label for="channel">Where did it arrive?</label><select id="channel"><option>Email</option><option>WhatsApp</option><option>Spyder Web</option><option>Phone</option><option>Other</option></select>
+    <label for="page">Page or guide mentioned</label><select id="page"></select>
+    <div id="part" hidden><label for="step">Step or device</label><select id="step"></select></div>
+    <button class="btn blue">Save enquiry</button>
+  </form>
+</dialog>
+<dialog id="upload" aria-labelledby="upload-title">
+  <button class="close" aria-label="Close">+</button>
+  <h2 id="upload-title">Import Google clicks</h2>
+  <p>In <a href="https://search.google.com/search-console/performance/search-analytics" target="_blank" rel="noopener noreferrer">Search Console</a>, select AJ and filter Performance to <b class="period"></b>. Export the search results as CSV and unzip the download.</p>
+  <form>
+    <label for="csv">Choose Pages.csv</label><input type="file" id="csv" accept=".csv,text/csv" required>
+    <small>Use the English export. Check the dates first. Importing replaces this month’s search figures only. The file stays on this device.</small>
+    <div role="alert"></div>
+    <button class="btn blue">Import this month</button>
+  </form>
+</dialog>
+<script>
+const $ = selector => document.querySelector(selector);
+const labels = {
+  '/':'Home', '/tech-support-fife':'Tech support', '/web-design-fife':'Web design',
+  '/business-email':'Business email setup', '/domains':'Domain search', '/spyder-web':'Spyder Web',
+  '/free-tech-help':'Free guides'
+};
+const {sources, guides} = enquiryOptions;
+for (const [slug,guide] of Object.entries(guides)) labels['/help/'+slug] = guide.label;
+const guideFor = path => path.startsWith('/help/') && guides[path.slice(6)];
+const source = $('#source'), page = $('#page'), step = $('#step'), month = $('#month');
+source.add(new Option('Unknown',''));
+for (const name of sources) source.add(new Option(name));
+page.add(new Option('Not mentioned',''));
+for (const [path,label] of Object.entries(labels)) page.add(new Option(label,path));
+function showSteps() {
+  const guide = guideFor(page.value);
+  $('#part').hidden = !guide;
+  step.replaceChildren(new Option('Not specified',''));
+  guide?.steps?.forEach((heading,i)=>step.add(new Option(heading,i+1)));
+}
+page.onchange = showSteps;
+const today = new Date();
+month.value = month.max = today.getFullYear()+'-'+String(today.getMonth()+1).padStart(2,'0');
+const key = () => 'aj-report-'+month.value;
+let report;
+function loadMonth() {
+  if (!month.reportValidity()) return;
+  $('#notice').textContent = '';
+  try {
+    report = JSON.parse(localStorage.getItem(key())) || {entries:[]};
+  } catch {
+    report = {entries:[]};
+    $('#notice').textContent = 'Browser storage unavailable. This report cannot be saved.';
+  }
+  render();
+}
+function save(next,message) {
+  if (!month.reportValidity()) return;
+  try {
+    localStorage.setItem(key(),JSON.stringify(next));
+  } catch {
+    $('#notice').textContent = 'Could not save. Allow local browser storage and try again.';
+    return;
+  }
+  report = next;
+  render();
+  $('#notice').textContent = message;
+}
+function node(tag,text) {
+  const item = document.createElement(tag);
+  item.textContent = text;
+  return item;
+}
+const number = n => n.toLocaleString('en-GB');
+function breakdown(target,rows,empty) {
+  target.replaceChildren();
+  if (!rows.length) {
+    target.innerHTML = '<div class="empty">'+empty+'</div>';
+    return;
+  }
+  rows.sort((a,b)=>b.value-a.value);
+  for (const {path,part,value,description} of rows) {
+    const row = document.createElement('div');
+    row.className = 'row';
+    const group = document.createElement('div');
+    const name = labels[path] || (path === 'other' ? 'Other AJ pages' : 'Page not mentioned');
+    const link = node(labels[path] ? 'a' : 'b',name);
+    if (labels[path]) link.href = path+(part ? '#step-'+part : '');
+    const bar = document.createElement('meter');
+    bar.max = rows[0].value || 1;
+    bar.value = value;
+    bar.setAttribute('aria-hidden','true');
+    group.append(link, node('small',description),bar);
+    row.append(group,node('strong',number(value)));
+    target.append(row);
+  }
+}
+const fromSearch = entry => ['Google search','Another search engine'].includes(entry.source);
+const filter = $('#only-search');
+filter.onchange = render;
+function render() {
+  const {search,entries} = report;
+  const pages = Object.entries(search || {});
+  const total = field => pages.reduce((sum,[,data])=>sum+data[field],0);
+  $('#clicks').textContent = search ? number(total('clicks')) : '—';
+  $('#impressions').textContent = search ? number(total('views'))+' impressions in file' : 'Awaiting export';
+  $('#received').textContent = number(entries.length);
+  const searches = entries.filter(fromSearch);
+  $('#organic').textContent = number(searches.length);
+  $('#scope').hidden = !entries.length;
+  $('#remove-search').hidden = !search;
+  breakdown($('#pages'), pages.map(([path,data])=>({
+    path,value:data.clicks,description:number(data.views)+' impressions'
+  })), '<svg class="tool-icon" aria-hidden="true"><use href="/assets/help.svg#web"/></svg><div><b>Start with Pages.csv</b>Import a monthly Search Console export to see which pages attract clicks.</div>');
+
+  const groups = new Map();
+  $('#records').hidden = !entries.length;
+  const list = $('#records div');
+  list.replaceChildren();
+  entries.forEach(({path,part,source,channel},i)=>{
+    const id = path+'#'+part;
+    const description = part ? guideFor(path).steps[part-1] : guideFor(path) ? 'No step specified' : 'Enquiries';
+    if (!filter.checked || fromSearch({source})) {
+      if (!groups.has(id)) groups.set(id,{path,part,description,value:0});
+      groups.get(id).value++;
+    }
+    const row = document.createElement('div');
+    row.className = 'row';
+    const info = node('div',channel+' · '+(source || 'Source unknown'));
+    info.append(node('small',(labels[path] || 'Page not mentioned')+(part ? ' · '+description : '')));
+    const remove = node('button','Remove');
+    remove.onclick = () => {
+      if (confirm('Remove this enquiry from the count?')) save({...report,entries:entries.filter((_,j)=>i!==j)},'Enquiry removed.');
+    };
+    row.append(info,remove);
+    list.prepend(row);
+  });
+  breakdown($('#topics'),[...groups.values()],entries.length ? 'No search enquiries logged this month.' :
+    '<svg class="tool-icon" aria-hidden="true"><use href="/assets/help.svg#signal"/></svg><div><b>Log a received message</b>Choose the guide and step if mentioned. Repeated questions can point to a step worth improving.</div>');
+}
+function openForm(selector) {
+  if (!month.reportValidity()) return;
+  const dialog = $(selector);
+  dialog.querySelector('form').reset();
+  dialog.querySelector('.period').textContent = new Date(month.value+'-01T12:00').toLocaleDateString('en-GB',{month:'long',year:'numeric'});
+  showSteps();
+  $('#upload [role=alert]').textContent = '';
+  dialog.showModal();
+}
+$('#add').onclick = () => openForm('#entry');
+$('#import').onclick = () => openForm('#upload');
+document.querySelectorAll('.close').forEach(button=>button.onclick=()=>button.closest('dialog').close());
+$('#entry form').onsubmit = event => {
+  event.preventDefault();
+  const entry = {source:source.value,channel:$('#channel').value,path:page.value,part:step.value};
+  $('#entry').close();
+  save({...report,entries:[...report.entries,entry]},'Enquiry saved for '+month.value+'.');
+};
+
+// Parse only the English Pages report. Never retain full URLs, query strings or unknown paths.
+function parsePages(csv) {
+  function columns(line) {
+    return line.split(/,(?=(?:[^"]*"[^"]*")*[^"]*$)/).map(field=>field.trim().replace(/^"|"$/g,''));
+  }
+  const [headers,...rows] = csv.trim().split(/\r?\n/).map(columns);
+  const [url,clicks,views] = ['Top pages','Clicks','Impressions'].map(label=>headers.indexOf(label));
+  if ([url,clicks,views].includes(-1) || !rows.length) throw Error();
+  const result = {};
+  for (const row of rows) {
+    const address = new URL(row[url]);
+    if (!['http:','https:'].includes(address.protocol) || !['ajdigitalservices.co.uk','www.ajdigitalservices.co.uk'].includes(address.hostname)) throw Error();
+    const path = address.pathname.replace(/\/index\.html$|\.html$|\/$/,'') || '/';
+    const item = result[Object.hasOwn(labels,path) ? path : 'other'] ??= {clicks:0,views:0};
+    for (const [index,field] of [[clicks,'clicks'],[views,'views']]) {
+      if (!/^(?:\d+|\d{1,3}(?:,\d{3})+)$/.test(row[index])) throw Error();
+      item[field] += Number(row[index].replaceAll(',',''));
+      if (!Number.isSafeInteger(item[field])) throw Error();
+    }
+  }
+  return result;
+}
+$('#upload form').onsubmit = async event => {
+  event.preventDefault();
+  const file = $('#csv').files[0];
+  try {
+    if (file.size>2000000) throw Error();
+    const search = parsePages(await file.text());
+    if (!$('#upload').open || $('#csv').files[0] !== file) return;
+    $('#upload').close();
+    save({...report,search},'Imported Google results for '+month.value+'.');
+  } catch {
+    $('#upload [role=alert]').textContent = 'Choose an English Pages.csv for ajdigitalservices.co.uk with Top pages, Clicks and Impressions. No changes saved.';
+  }
+};
+$('#remove-search').onclick = () => {
+  if (confirm('Remove this month’s Google figures? Logged enquiries will stay.')) save({entries:report.entries},'Import removed.');
+};
+month.onchange = loadMonth;
+window.addEventListener('storage',event=>{if (event.key === key()) loadMonth()});
+loadMonth();
+</script>
+</body>
+</html>

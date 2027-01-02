@@ -10,8 +10,9 @@
   <link rel="preload" href="assets/dm-sans.woff2" as="font" type="font/woff2" crossorigin>
   <link rel="stylesheet" href="styles.css?v=fife-1">
   <link rel="stylesheet" href="domains.css?v=fife-1">
-  <script src="site.js?v=fife-1" defer></script>
-  <script src="domains.js?v=fife-1" defer></script>
+  <script src="enquiry-options.js" defer></script>
+  <script src="site.js?v=steps-1" defer></script>
+  <script src="domains.js?v=steps-1" defer></script>
 </head>
 <body id="top">
   <svg class="symbols" aria-hidden="true">
@@ -127,8 +128,9 @@
         <option>A website</option>
         <option>A website and email</option>
       </select>
+      <select id="discovery" aria-label="How did you find me? (optional)" style="grid-column:1/-1" hidden></select>
       <p>Review your draft before sending. This won’t reserve the name or charge you.</p>
-      <a id="email" hidden href="mailto:mail@adamj.link">mail@adamj.link</a>
+      <a id="email" hidden href="mailto:hello@ajdigitalservices.co.uk">hello@ajdigitalservices.co.uk</a>
       <div class="actions">
         <button class="btn dark"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="2" y="4" width="20" height="16" rx="3"/><path d="m3 6 9 7 9-7"/></svg>Open email</button>
         <button class="btn whatsapp-draft" type="submit" value="whatsapp"><svg class="wa-mark" aria-hidden="true"><use href="#wa-mark"/></svg>Open WhatsApp</button>

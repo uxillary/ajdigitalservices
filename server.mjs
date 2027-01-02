@@ -1,11 +1,19 @@
 import { createServer } from 'node:http';
 import { Readable } from 'node:stream';
 import { copyFile, mkdir, readFile, rm, writeFile } from 'node:fs/promises';
-import { helpPages } from './help.mjs';
+import { helpPages, enquiryOptions } from './help.mjs';
 import { searchBoth, validLabel } from './registrar.mjs';
 import { deliveryEnabled, sendBrief } from './brief.mjs';
 
+const generated = new Map([...helpPages, ['enquiry-options.js', 'const enquiryOptions = '+JSON.stringify(enquiryOptions)+';']]);
 const files = new Map([
+  ['enquiry-options.js', 'text/javascript'],
+  ['favicon.ico', 'image/x-icon'],
+  ['assets/email-signature.png', 'image/png'],
+  ['assets/aj-logo.png', 'image/png'], ['assets/aj-share.jpg', 'image/jpeg'],
+  ['assets/compare-wide.webp', 'image/webp'], ['assets/compare-phone.webp', 'image/webp'],
+  ['assets/type-wide.webp', 'image/webp'], ['assets/type-phone.webp', 'image/webp'],
+  ['assets/seo-wide.webp', 'image/webp'], ['assets/seo-phone.webp', 'image/webp'],
   ['help.css', 'text/css'], ['help.js', 'text/javascript'],
   ...Array.from(helpPages.keys(), path => [path, 'text/html']),
   ['spyder-design.js', 'text/javascript'], ['spyder-page.js', 'text/javascript'], ['spyder-page.css', 'text/css'],
@@ -46,6 +54,15 @@ const server = createServer(async (request, response) => {
     return end(status, JSON.stringify(body));
   }
   if (!['GET','HEAD'].includes(request.method)) return end(405);
+  // Owner view is available on loopback only. It is deliberately outside dist.
+  if (url.pathname === '/insights' && request.socket.localAddress === '127.0.0.1' &&
+      request.socket.remoteAddress === '127.0.0.1' && request.headers.host === '127.0.0.1:'+request.socket.localPort) {
+    response.setHeader('Cache-Control', 'no-store');
+    response.setHeader('Content-Type', 'text/html; charset=utf-8');
+    response.setHeader('X-Robots-Tag', 'noindex');
+    try { return end(200, await readFile(source('insights.html'))); }
+    catch { return end(404); }
+  }
   if (url.pathname === '/api/domains') {
     response.setHeader('Cache-Control', 'no-store');
     response.setHeader('Content-Type', 'application/json');
@@ -68,7 +85,7 @@ const server = createServer(async (request, response) => {
   if (files.has(path + '.html')) path += '.html';
   if (!files.has(path)) path = '404.html';
   try {
-    const file = !preview && helpPages.has(path) ? helpPages.get(path)
+    const file = !preview && generated.has(path) ? generated.get(path)
       : await readFile(preview ? new URL(path, dist) : source(path));
     const type = files.get(path);
     response.setHeader('Content-Type', type.startsWith('text/') ? type + '; charset=utf-8' : type);
@@ -87,7 +104,7 @@ if (process.argv.includes('--build')) {
   await mkdir(new URL('assets/', dist), { recursive: true });
   await mkdir(new URL('help/', dist), { recursive: true });
   for (const path of files.keys()) {
-    if (helpPages.has(path)) await writeFile(new URL(path, dist), helpPages.get(path));
+    if (generated.has(path)) await writeFile(new URL(path, dist), generated.get(path));
     else await copyFile(source(path), new URL(path, dist));
   }
   await copyFile(source('_routes.json'), new URL('_routes.json', dist));

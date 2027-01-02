@@ -164,5 +164,6 @@ setupDraft(document.querySelector('#registration'), () => 'Domain request – ' 
     : 'Could you check ' + choice.textContent + ' for a one-year registration?',
   'Please confirm availability, the registration price and the renewal price.',
   ...(extra.value ? ['Please also quote for ' + extra.value.toLowerCase() + '.'] : []),
+  ...(discoveryLine() ? ['',discoveryLine()] : []),
   '', 'Thanks,', document.querySelector('#customer').value.trim()
 ].join('\r\n'));

@@ -5,8 +5,31 @@ const icon = name => `<svg class="object" aria-hidden="true"><use href="/assets/
 const arrow = '<span aria-hidden="true">→</span>';
 const linkTo = guide => '/help/' + guide.slug;
 
+// Reuse the printed wording in the quote, and only accept known guide/step pairs.
+export const enquiryOptions = {
+  sources:['Google search','Another search engine','Google Maps','A recommendation','Social media','An advert','Somewhere else'],
+  guides:Object.fromEntries(guides.map(({slug,icon,label,request,steps,help='tech'}) =>
+    [slug,{icon,label,request,help,steps:steps.map(([heading])=>heading)}]))
+};
+
+function guideHelp(guide, contact) {
+  const devices = guide.icon === 'text';
+  return `<aside class="step-help ${guide.colour}" id="ask" aria-labelledby="ask-title">
+    <div class="step-intro">
+      ${icon(guide.icon)}
+      <div><h2 id="ask-title">${devices ? 'Which device do you use?' : 'Stuck on a step?'}</h2>
+        <p>Choose ${devices ? 'a device' : 'a step'} to start a message to Adam. You can edit it before sending.</p></div>
+    </div>
+    <div class="step-links">
+      ${guide.steps.map(([heading],i)=>`<a href="${contact.replace('#contact','&amp;step='+(i+1)+'#contact')}">
+        ${devices ? '' : `<b>${i+1}</b>`}${heading} ${arrow}</a>`).join('')}
+    </div>
+    <a class="text-link" href="${contact}">Ask about the whole guide ${arrow}</a>
+  </aside>`;
+}
+
 function page(path, title, description, main, guide) {
-  const contact = guide ? '/?help=' + (guide.help || 'tech') + '#contact' : '/#contact';
+  const contact = guide ? '/?help=' + (guide.help || 'tech') + '&amp;guide=' + guide.slug + '#contact' : '/#contact';
   return `<!doctype html>
 <html lang="en-GB">
 <head>
@@ -19,7 +42,7 @@ function page(path, title, description, main, guide) {
   <link rel="preload" href="/assets/dm-sans.woff2" as="font" type="font/woff2" crossorigin>
   <link rel="stylesheet" href="/styles.css?v=fife-1">
   ${guide?.icon === 'signal' ? '<link rel="stylesheet" href="/services.css?v=fife-1">' : ''}
-  <link rel="stylesheet" href="/help.css">
+  <link rel="stylesheet" href="/help.css?v=steps-1">
   <script src="/site.js?v=fife-1" defer></script>
   <script src="/help.js" defer></script>
 </head>
@@ -44,10 +67,10 @@ function page(path, title, description, main, guide) {
   </header>
   <main id="main" class="wrap">
     ${main}
-    <aside class="ask">
+    ${guide ? guideHelp(guide,contact) : `<aside class="ask">
       <div><h2>Want a hand?</h2><p>Tell me where you got stuck. Please leave out passwords and private details.</p></div>
       <a class="btn" href="${contact}">Ask Adam for help ${arrow}</a>
-    </aside>
+    </aside>`}
   </main>
   <footer class="wrap">
     <a class="brand" href="/"><img src="/assets/aj.svg" width="56" height="38" alt="AJ">Digital Services</a>
@@ -177,7 +200,7 @@ function article(guide) {
         ${demo(guide)}
       </figure>
       <${devices?'ul':'ol'} class="instructions">
-        ${guide.steps.map(([title,text]) => `<li><h2>${title}</h2><p>${text}</p></li>`).join('')}
+        ${guide.steps.map(([title,text],i) => `<li id="step-${i+1}"><h2>${title}</h2><p>${text}</p></li>`).join('')}
       </${devices?'ul':'ol'}>
     </div>
     <div class="after">

@@ -70,5 +70,5 @@ export function customerCopy({choices,estimate},owner) {
   const {label,amount,terms,rows} = estimate;
   const lines = items=>items.map(([key,value])=>key+' — '+value).join('\r\n');
   const text = [title,intro,label+' · '+amount,lines(rows),terms,'Your choices\r\n'+lines(choices),footer].join('\r\n\r\n');
-  return {from:owner.from,to:[owner.reply_to],reply_to:owner.to[0],subject:title+' – '+amount,text};
+  return {from:owner.from,to:[owner.reply_to],reply_to:'hello@ajdigitalservices.co.uk',subject:title+' – '+amount,text};
 }
